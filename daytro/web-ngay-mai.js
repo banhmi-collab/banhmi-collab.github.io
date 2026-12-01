@@ -84,11 +84,16 @@
     const loiIch=h.querySelector(':scope>[data-loi-ich]'),daMo=h.querySelector(':scope>[data-da-mo]');
     // Khối "Rủ 1 bạn · mở thêm 1 tháng" (đợt 2) phải nằm ngay dưới nút 19k: đường chơi tiếp của người chưa mua.
     const ruBan=h.querySelector(':scope>.ru-ban');
-    const giuNgoai=n=>n===tieuDe||n===k||n===mua||n===loiIch||n===daMo||n===ruBan||n.matches?.('.web-nhac,.web77-duong-ve')||(n.tagName==='BUTTON'&&/Mai chơi tiếp/.test(n.textContent));
+    // #88 (26/11): "Dãy trọ bạn đang giữ" (#50) và ô "Xem thêm gói" (combo/Trọn bộ, đã tự gập từ #78) để NGOÀI.
+    // Lý do: sau 18/11 bấm mua/hết thử rơi 68% → 32% (GA4 11–17 vs 19–25/11) khi 2 khối này bị gập 2 lớp.
+    const van=h.querySelector(':scope>[data-van-cua-ban]'),goiKhac=h.querySelector(':scope>.web-them-goi');
+    const giuNgoai=n=>n===tieuDe||n===k||n===mua||n===loiIch||n===daMo||n===ruBan||n===van||n===goiKhac||n.matches?.('.web-nhac,.web77-duong-ve')||(n.tagName==='BUTTON'&&/Mai chơi tiếp/.test(n.textContent));
     const them=document.createElement('details');them.className='web80-them';
-    const tom=document.createElement('summary');tom.textContent='Xem thêm: dãy trọ của bạn, gói khác';them.append(tom);
+    const tom=document.createElement('summary');tom.textContent='Xem thêm';them.append(tom);
     for(const n of [...h.children])if(!giuNgoai(n))them.append(n);
-    tieuDe.after(k);k.after(...[loiIch,mua,ruBan,daMo].filter(Boolean));
+    // Nút 19k phải thấy ngay không cần cuộn (cả màn 360×640) → dãy trọ đứng ngay SAU nút, trước ô gói khác.
+    tieuDe.after(k);k.after(...[loiIch,mua,ruBan,daMo,van,goiKhac].filter(Boolean));
+    if(them.children.length<2)return;   // không còn gì để gập thì khỏi hiện "Xem thêm"
     const cuoi=[...h.children].find(n=>n.tagName==='BUTTON'&&/Mai chơi tiếp/.test(n.textContent));
     if(cuoi)cuoi.before(them);else h.append(them);
   }
