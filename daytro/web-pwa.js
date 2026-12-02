@@ -23,7 +23,8 @@
   function duDieuKien(){
     const thu=['127.0.0.1','localhost'].includes(location.hostname)&&window.__thuLop42;
     if(thu&&thu.gon===false){let dayDu=false;try{dayDu=!!localStorage.getItem('day-tro-web-day-du');}catch{}return (typeof st!=='undefined'&&st?.thang>1)||dayDu;}
-    return typeof st!=='undefined'&&st?.thang>=1;
+    let hd='';try{hd=localStorage.getItem('day-tro-huong-dan');}catch{hd='xong';}
+    return hd==='xong'&&typeof st!=='undefined'&&st?.thang>=2&&!document.getElementById('muaLeLoiMoi');   // #90: người mới chưa mời
   }
   function goiY(){
     const sauHen=daThayHen;

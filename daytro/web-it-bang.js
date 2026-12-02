@@ -7,7 +7,7 @@
   if(window.ReactNativeWebView)return;
   if(typeof taiHoa!=='function'||typeof xepHang!=='function'||typeof tiepHang!=='function')return;
   const TOI_DA=2,DAU=8e3,GIAN=60e3;
-  const CHON='.phu.hien,.web-bang,#coGiMoi,#chuTroThe,#thuLinh';
+  const CHON='.phu.hien,.web-bang,#coGiMoi,#chuTroThe,#thuLinh,#muaLeLoiMoi,#pwaGoiY';   // #90: thêm thẻ mùa lễ + mời cài web
   const gio=()=>Date.now();
   let vaoLuc=0,dem=0,dongLuc=0,khoaTruoc='';
   const cho=[];   // [{ma, chay}] thư đang chờ, không trùng mã
