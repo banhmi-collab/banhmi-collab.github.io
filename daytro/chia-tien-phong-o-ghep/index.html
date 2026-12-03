@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chia tiền phòng ở ghép: tiền phòng, điện, nước, wifi — có máy tính chia theo người và số ngày ở</title>
+<meta name="description" content="Máy tính chia tiền phòng trọ ở ghép: nhập tiền phòng, điện, nước, wifi và số người, ra ngay mỗi người trả bao nhiêu. Có tuỳ chọn chia theo số ngày ở khi có bạn về quê.">
+<link rel="canonical" href="https://banhmi-collab.github.io/daytro/chia-tien-phong-o-ghep/">
+<meta property="og:title" content="Chia tiền phòng ở ghép — có máy tính"><meta property="og:description" content="Nhập tiền phòng, điện, nước, wifi và số người: biết ngay mỗi người trả bao nhiêu, chia đều hoặc theo số ngày ở."><meta property="og:image" content="https://banhmi-collab.github.io/daytro/gioi-thieu/khach.webp"><meta property="og:url" content="https://banhmi-collab.github.io/daytro/chia-tien-phong-o-ghep/">
+<meta name="theme-color" content="#E4EEE6">
+<link rel="preload" href="../font/Mali-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Mali;src:url('../font/Mali-SemiBold.woff2') format('woff2');font-display:swap}*{box-sizing:border-box}body{margin:0;color:#342f29;background:#E4EEE6;font:17px/1.7 system-ui,sans-serif}main{max-width:820px;margin:auto;padding:24px}h1,h2{font-family:Mali,cursive;line-height:1.25}h1{font-size:clamp(30px,5vw,46px);margin:12px 0 18px}h2{font-size:27px;margin:38px 0 14px}.nhan{font-size:13px;letter-spacing:.08em;font-weight:700}a{color:#314b38}a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8a382c;outline-offset:3px}
+table{border-collapse:collapse;width:100%;background:#fff9ed;font-size:16px}th,td{border:1px solid #9aaa9d;padding:8px 10px;text-align:left}th{background:#d6e3d8}td.so{text-align:right;white-space:nowrap}
+.may{background:#fff9ed;border:3px solid #344e3d;border-radius:16px;padding:18px 20px;margin:18px 0}.may label{display:block;font-weight:700;margin-top:10px}.may input,.may select{font:inherit;width:100%;max-width:320px;min-height:44px;padding:6px 10px;border:2px solid #56614e;border-radius:8px;background:#fff}.may .chon{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;margin-top:14px}.may .chon input{width:24px;min-height:24px;height:24px;flex:none}
+.ngay{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:4px 12px}.ngay label{font-weight:600;font-size:15px}.ngay input{max-width:none}
+.kq{margin-top:16px}.kq table{font-size:16px}.kq .tong{font-weight:750}
+.choi{display:inline-block;background:#344e3d;color:#fff;text-decoration:none;font-weight:750;padding:14px 26px;border-radius:12px;box-shadow:4px 4px 0 #b9cbbb;margin:12px 0;font-size:19px}.hop{background:#f3e3c6;border-radius:14px;padding:16px 20px;margin:28px 0}
+details{padding:14px 0;border-bottom:1px solid #9aaa9d}summary{font-weight:700;cursor:pointer;min-height:44px}.phu{font-size:14px}footer{margin-top:40px;padding:24px 0;border-top:2px solid #9aaa9d;font-size:14px}.lien{display:flex;flex-wrap:wrap;gap:10px 18px}
+@media(max-width:650px){main{padding:18px}h2{font-size:23px}table,.kq table{font-size:14px}th,td{padding:6px}.may{padding:14px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ở ghép thì chia tiền điện thế nào cho công bằng?","acceptedAnswer":{"@type":"Answer","text":"Cách đơn giản nhất là chia đều theo số người. Nếu có người ở ít ngày hơn (về quê, đi công tác), chia tiền điện và nước theo tổng số ngày ở của từng người: lấy tiền điện chia cho tổng số ngày ở của cả phòng, rồi nhân với số ngày mỗi người ở."}},{"@type":"Question","name":"Bạn cùng phòng về quê nửa tháng có phải trả đủ tiền phòng không?","acceptedAnswer":{"@type":"Answer","text":"Tiền phòng và wifi vẫn phải trả đủ cho chủ trọ dù có người vắng, nên nhiều phòng vẫn chia đều hai khoản này. Điện và nước thì dùng theo người, nên thường chia theo số ngày ở. Cả phòng nên thống nhất cách chia ngay từ đầu."}},{"@type":"Question","name":"Có nên chia tiền phòng theo chỗ ngủ hay diện tích không?","acceptedAnswer":{"@type":"Answer","text":"Có thể, nếu chỗ ở chênh lệch rõ, ví dụ một người có gác riêng còn người kia ngủ chung. Khi đó cả phòng tự thoả thuận tỉ lệ, rồi ghi lại để tháng sau khỏi bàn lại. Máy tính trên trang này chia đều tiền phòng hoặc theo số ngày ở."}}]}</script>
+<script defer src="../thong-ke-web.js?v=9c2804d7feca"></script>
+</head>
+<body>
+<main>
+<span class="nhan">KINH NGHIỆM THUÊ TRỌ · CẬP NHẬT 12/2026</span>
+<h1>Chia tiền phòng ở ghép: tiền phòng, điện, nước, wifi</h1>
+<p>Ở ghép rẻ hơn ở một mình, nhưng cuối tháng chia tiền dễ lệch: người về quê nửa tháng, người làm ca đêm ít ở phòng. Nhập các khoản vào máy tính dưới đây là biết ngay mỗi người trả bao nhiêu, chia đều hoặc chia theo số ngày ở.</p>
+
+<section class="may" aria-labelledby="mayTinh">
+<h2 id="mayTinh" style="margin-top:0">Máy tính chia tiền phòng ở ghép</h2>
+<label for="phong">Tiền phòng mỗi tháng (đồng)</label>
+<input id="phong" type="number" inputmode="numeric" min="0" step="1000" value="3000000">
+<label for="dien">Tiền điện tháng này (đồng)</label>
+<input id="dien" type="number" inputmode="numeric" min="0" step="1000" value="450000">
+<label for="nuoc">Tiền nước (đồng)</label>
+<input id="nuoc" type="number" inputmode="numeric" min="0" step="1000" value="120000">
+<label for="wifi">Wifi (đồng)</label>
+<input id="wifi" type="number" inputmode="numeric" min="0" step="1000" value="150000">
+<label for="khac">Khoản chung khác: rác, gửi xe… (đồng)</label>
+<input id="khac" type="number" inputmode="numeric" min="0" step="1000" value="0">
+<label for="nguoi">Số người ở ghép</label>
+<input id="nguoi" type="number" inputmode="numeric" min="1" max="10" step="1" value="3">
+<label class="chon"><input id="theoNgay" type="checkbox"> Có người ở ít ngày hơn: chia theo số ngày ở</label>
+<div id="hopNgay" hidden>
+<label for="cach">Khoản nào chia theo số ngày ở?</label>
+<select id="cach"><option value="dien_nuoc">Chỉ điện, nước (còn lại chia đều)</option><option value="tat_ca">Tất cả các khoản</option></select>
+<label for="soNgay">Tháng này có bao nhiêu ngày</label>
+<input id="soNgay" type="number" inputmode="numeric" min="28" max="31" step="1" value="30">
+<p class="phu" style="margin:10px 0 2px">Số ngày mỗi người ở trong tháng:</p>
+<div class="ngay" id="dsNgay"></div>
+</div>
+<div class="kq" id="kq" role="status" aria-live="polite"></div>
+<p class="phu">Số làm tròn tới đồng. Nếu muốn gọn, cả phòng có thể làm tròn lên nghìn và để phần dư vào quỹ chung. Chưa biết tiền điện đúng là bao nhiêu? Xem <a href="/daytro/cach-tinh-tien-dien-phong-tro/">cách tính tiền điện phòng trọ</a>.</p>
+</section>
+
+<h2>3 cách chia tiền phòng ở ghép hay dùng</h2>
+<p><b>1. Chia đều tất cả.</b> Cộng hết các khoản rồi chia cho số người. Nhanh, hợp khi mọi người ở gần như đủ tháng.</p>
+<p><b>2. Tiền phòng chia đều, điện nước chia theo số ngày ở.</b> Tiền phòng và wifi vẫn phải trả đủ dù có người vắng, còn điện nước dùng theo người. Đây là cách ít cãi nhau nhất khi có bạn hay về quê.</p>
+<p><b>3. Chia hết theo số ngày ở.</b> Hợp khi có người chỉ ở nửa tháng rồi mới dọn vào hoặc dọn đi.</p>
+
+<h2>Ví dụ: phòng 3 người, một bạn về quê nửa tháng</h2>
+<p>Đây là số ví dụ để dễ hình dung: tiền phòng 3.000.000 đồng, điện 450.000 đồng, nước 120.000 đồng, wifi 150.000 đồng. Bạn A và B ở đủ 30 ngày, bạn C về quê nên chỉ ở 15 ngày.</p>
+<p><b>Chia đều tất cả:</b> 3.720.000 ÷ 3 = 1.240.000 đồng mỗi người.</p>
+<p><b>Tiền phòng chia đều, điện nước theo số ngày ở:</b> điện + nước = 570.000 đồng, tổng số ngày ở là 30 + 30 + 15 = 75 ngày. Mỗi ngày ở tốn 7.600 đồng tiền điện nước.</p>
+<table>
+<thead><tr><th>Người</th><th>Phòng + wifi</th><th>Điện + nước</th><th>Phải trả</th></tr></thead>
+<tbody>
+<tr><td>A (30 ngày)</td><td class="so">1.050.000</td><td class="so">228.000</td><td class="so"><b>1.278.000</b></td></tr>
+<tr><td>B (30 ngày)</td><td class="so">1.050.000</td><td class="so">228.000</td><td class="so"><b>1.278.000</b></td></tr>
+<tr><td>C (15 ngày)</td><td class="so">1.050.000</td><td class="so">114.000</td><td class="so"><b>1.164.000</b></td></tr>
+</tbody>
+</table>
+<p>Cộng lại vẫn đúng 3.720.000 đồng, không ai phải bù.</p>
+
+<h2>Mẹo để ở ghép không mất lòng nhau</h2>
+<p><b>Thống nhất từ ngày đầu.</b> Chọn một cách chia, nói rõ khoản nào chia đều, khoản nào theo ngày ở.</p>
+<p><b>Chụp số công tơ điện, nước</b> vào ngày chốt mỗi tháng và gửi vào nhóm chat chung của phòng.</p>
+<p><b>Một người giữ sổ, cả phòng cùng xem.</b> Ghi ngày ai vắng, ai đóng tiền, để cuối tháng khỏi phải nhớ lại.</p>
+<p><b>Kiểm giá điện chủ trọ thu.</b> Chủ trọ chỉ được thu theo giá điện sinh hoạt của nhà nước, xem chi tiết ở <a href="/daytro/cach-tinh-tien-dien-phong-tro/">bài tính tiền điện phòng trọ</a>.</p>
+
+<div class="hop">
+<p style="margin-top:0"><b>Thử ngồi ghế chủ trọ một lần?</b> Trong game <b>Dãy Trọ Của Tôi</b>, bạn làm chủ một dãy trọ cũ: khách xin khất tiền, xin cho bạn ở ké, mưa ngập phải tát nước… Giữ tiền hay giữ tình là do bạn chọn. Chơi ngay trên điện thoại, không cần tải, hai tháng đầu miễn phí.</p>
+<a class="choi" href="/daytro/?utm_source=seo_chia_tien">Chơi thử Dãy Trọ</a>
+</div>
+
+<section aria-labelledby="hoi"><h2 id="hoi">Câu hỏi thường gặp</h2>
+<details open><summary>Ở ghép thì chia tiền điện thế nào cho công bằng?</summary><p>Đơn giản nhất là chia đều theo số người. Nếu có người ở ít ngày hơn, chia điện và nước theo tổng số ngày ở: lấy tiền điện chia cho tổng số ngày ở của cả phòng, rồi nhân với số ngày mỗi người ở.</p></details>
+<details><summary>Bạn cùng phòng về quê nửa tháng có phải trả đủ tiền phòng không?</summary><p>Tiền phòng và wifi vẫn phải trả đủ cho chủ trọ dù có người vắng, nên nhiều phòng vẫn chia đều hai khoản này. Điện và nước thì thường chia theo số ngày ở. Cả phòng nên thống nhất từ đầu.</p></details>
+<details><summary>Có nên chia tiền phòng theo chỗ ngủ hay diện tích không?</summary><p>Có thể, nếu chỗ ở chênh lệch rõ, ví dụ một người có gác riêng. Khi đó cả phòng tự thoả thuận tỉ lệ rồi ghi lại. Máy tính trên trang này chia đều tiền phòng hoặc theo số ngày ở.</p></details>
+</section>
+
+<p class="phu">Các con số trên trang là ví dụ để minh hoạ cách chia, không phải giá thuê trọ trung bình. Giá điện, nước thực tế theo hoá đơn và quy định của từng địa phương.</p>
+
+<footer><p>Xem thêm:</p><p class="lien"><a href="/daytro/cach-tinh-tien-dien-phong-tro/">Cách tính tiền điện phòng trọ</a> <a href="/daytro/game-lam-chu-tro/">Game làm chủ trọ</a> <a href="/daytro/game-kinh-doanh/">Game kinh doanh tiếng Việt</a> <a href="/daytro/game-khong-can-tai/">Game chơi trên web không cần tải</a> <a href="/daytro/gioi-thieu/">Giới thiệu Dãy Trọ Của Tôi</a></p><p>Warm Jar Games · <a href="/daytro/dieu-khoan.html">Điều khoản</a></p></footer>
+</main>
+<script>
+(()=>{
+  const $=id=>document.getElementById(id),so=n=>Math.round(n).toLocaleString('vi-VN');
+  const tien=id=>Math.max(0,+$(id).value||0);
+  const ngayCu=[];   // giữ số ngày đã nhập khi đổi số người
+  function veNgay(){
+    const n=Math.min(10,Math.max(1,Math.floor(+$('nguoi').value||1))),thang=Math.min(31,Math.max(28,Math.floor(+$('soNgay').value||30)));
+    const ds=$('dsNgay');[...ds.querySelectorAll('input')].forEach((o,i)=>{ngayCu[i]=o.value;});
+    ds.innerHTML='';
+    for(let i=0;i<n;i++){const id='ngay'+i,l=document.createElement('label'),o=document.createElement('input');
+      l.htmlFor=id;l.textContent='Người '+(i+1);o.id=id;o.type='number';o.inputMode='numeric';o.min=0;o.max=thang;o.step=1;o.value=ngayCu[i]??thang;
+      o.addEventListener('input',tinh);const b=document.createElement('div');b.append(l,o);ds.append(b);}
+  }
+  function tinh(){
+    const n=Math.min(10,Math.max(1,Math.floor(+$('nguoi').value||1))),thang=Math.min(31,Math.max(28,Math.floor(+$('soNgay').value||30)));
+    const theoNgay=$('theoNgay').checked,tatCa=$('cach').value==='tat_ca';
+    const dienNuoc=tien('dien')+tien('nuoc'),chung=tien('phong')+tien('wifi')+tien('khac');
+    let ngay=[...Array(n)].map((_,i)=>theoNgay?Math.min(thang,Math.max(0,Math.floor(+($('ngay'+i)?.value)||0))):thang);
+    let tong=ngay.reduce((a,b)=>a+b,0);if(!tong){ngay=ngay.map(()=>1);tong=n;}
+    const ra=ngay.map(d=>{const phan=d/tong;const a=theoNgay&&tatCa?chung*phan:chung/n,b=theoNgay?dienNuoc*phan:dienNuoc/n;return {d,a,b,c:a+b};});
+    const hang=ra.map((r,i)=>'<tr><td>Người '+(i+1)+(theoNgay?' ('+r.d+' ngày)':'')+'</td><td class="so">'+so(r.a)+'</td><td class="so">'+so(r.b)+'</td><td class="so"><b>'+so(r.c)+'</b></td></tr>').join('');
+    $('kq').innerHTML='<table><thead><tr><th>Người</th><th>Phòng, wifi, khác</th><th>Điện, nước</th><th>Phải trả</th></tr></thead><tbody>'+hang
+      +'<tr class="tong"><td>Cả phòng</td><td class="so">'+so(chung)+'</td><td class="so">'+so(dienNuoc)+'</td><td class="so">'+so(chung+dienNuoc)+'</td></tr></tbody></table>';
+  }
+  $('theoNgay').addEventListener('change',()=>{$('hopNgay').hidden=!$('theoNgay').checked;tinh();});
+  $('nguoi').addEventListener('input',()=>{veNgay();tinh();});
+  $('soNgay').addEventListener('input',()=>{veNgay();tinh();});
+  ['phong','dien','nuoc','wifi','khac','cach'].forEach(id=>$(id).addEventListener('input',tinh));
+  veNgay();tinh();
+})();
+</script>
+</body></html>
