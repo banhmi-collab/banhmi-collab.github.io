@@ -314,6 +314,7 @@ const GY=(()=>{const d=document.createElement('div');d.id='gop-y';d.setAttribute
  const dong=()=>{d.style.display='none';};d.querySelector('#gy-dong').onclick=dong;d.addEventListener('click',e=>{if(e.target===d)dong();});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&d.style.display==='flex')dong();});
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.gop-y');if(!b)return;e.preventDefault();
+  if(typeof guiSK==='function')guiSK('a320_gop_y',{noi:b.closest('#ket')?'ket_qua':'menu'});
   nc=b.dataset.nc||'';d.querySelector('#gy-nc').textContent=TX('dangXem')+': '+(nc.length>110?nc.slice(0,110)+'…':nc);loai='loaiSai';capLoai();chu.value='';d.style.display='flex';
   if(!matchMedia('(pointer:coarse)').matches)setTimeout(()=>chu.focus(),50);});   // điện thoại: không tự bật bàn phím
  return{mo:(x)=>{nc=x;}};})();
@@ -1347,6 +1348,10 @@ function ghiSo(l,chonXu){l.thay=1;l.chon=chonXu;l.luc=gioCa();
 // ---------- đếm người chơi (GA4): chỉ gửi khi trang bọc ngoài có gtag; artifact không có thì im lặng ----------
 function guiSK(ten,o){try{if(window.gtag)gtag('event',ten,o||{})}catch(e){}}
 const loaiCa=c=>c.nhanh?'ca3phut':c.ngay?'hom_nay':c.kho;
+// rời trang khi đang trong ca (chưa tới màn kết quả): mỗi ca tối đa 1 lần, gửi kiểu beacon cho kịp trước khi trang đóng
+function guiBoGiua(){if(!ca||ca.xong||ca.daBoGiua)return;ca.daBoGiua=1;
+ guiSK('a320_bo_giua',{loai:loaiCa(ca),giay:Math.max(0,Math.round(((ca.dungTu||performance.now())-ca.t0-(ca.tamDung||0))/1000)),tim:ca.loi.filter(l=>l.thay).length,transport_type:'beacon'});}
+addEventListener('pagehide',guiBoGiua);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')guiBoGiua();});
 function guiXong(lyDo,diem,tim,sot){if(!ca||ca.daGuiXong)return;ca.daGuiXong=1;guiSK('a320_xong',{loai:loaiCa(ca),diem,tim,sot,ly_do:lyDo});}
 // ---------- bắt đầu / cập nhật ca ----------
 // "Ca hôm nay": hạt giống theo ngày giờ Việt Nam (UTC+7) → mọi người cùng ngày gặp cùng một ca
@@ -1380,7 +1385,7 @@ function batCa(kho='thuong',ngay=null){const DK=DO_KHO[kho]||DO_KHO.thuong,rnd=n
   TX('huongDanCa')+'<div id="phieu"></div>';
  theEl.classList.remove('an');capKhung();capCa();vungChon='mui';doiBen=false;capVung();capBen();bayToi(VUNG[0][2]);goiY.style.opacity=0;
  nutCa.textContent=TX('thoatCa');nutCa.classList.remove('to');nutKy.hidden=false;nutDo.hidden=false;
- if(DK.goiY)setTimeout(()=>datVong(ca.loi.flatMap(l=>MUC[l.muc]?MUC[l.muc].diem():[])),1200);if(DK.nhanh)batNhanh();guiSK('a320_bat_dau',{loai:loaiCa(ca),ngon_ngu:NN});}   // mức Dễ: vòng sáng chỉ chỗ có lỗi
+ if(DK.goiY){const c=ca;setTimeout(()=>{if(ca===c)datVong(c.loi.flatMap(l=>MUC[l.muc]?MUC[l.muc].diem():[]));},1200);}if(DK.nhanh)batNhanh();guiSK('a320_bat_dau',{loai:loaiCa(ca),ngon_ngu:NN});}   // mức Dễ: vòng sáng chỉ chỗ có lỗi
 function capCa(){const d=document.getElementById('phieu');if(!d||!ca)return;const g=gioCa();
  PHIEU.forEach((ph,i)=>{if(xong(ph)&&!ca.thuTu.includes(ph.id)){ca.thuTu.push(ph.id);if(PHIEU.slice(0,i).every(p=>ca.thuTu.includes(p.id)))ca.dungThu++;}});
  const tiep=PHIEU.find(ph=>!xong(ph));
@@ -1656,6 +1661,22 @@ if(location.search.includes('kiem'))window.__K={MB,LUOI,G,LOI,MUC,PHIEU,VUNG,viT
    tatCa();delete window.gtag;let loi=0;try{guiSK('a320_thu',{});}catch(e){loi=1;}kq.imLangKhiKhongCoGtag=!loi;
    kq.log=log;}finally{if(cu)window.gtag=cu;else delete window.gtag;}
   kq.tatCa=['thuTu','khongTrungXong','thamSoXong','thamSoBatDau','tenHopLe','imLangKhiKhongCoGtag'].every(k=>kq[k]);return kq;},
+ async tuKiemBoGiua(){const log=[],cu=window.gtag,kq={},cho=ms=>new Promise(r=>setTimeout(r,ms));window.gtag=(...a)=>log.push(a);
+  let an='visible';Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>an});
+  const anTrang=()=>{an='hidden';document.dispatchEvent(new Event('visibilitychange'));an='visible';document.dispatchEvent(new Event('visibilitychange'));};
+  const dem=(t,tu=0)=>log.slice(tu).filter(x=>x[1]===t);
+  try{tatCa();batCa('thuong');await cho(1100);anTrang();anTrang();dispatchEvent(new Event('pagehide'));
+   const b=dem('a320_bo_giua');kq.dungMotLan=b.length===1;const o=b[0]&&b[0][2];
+   kq.thamSo=!!o&&o.loai==='thuong'&&o.giay>=1&&o.tim===0&&o.transport_type==='beacon';
+   ca.da={};kySo.chac=1;kySo.so=1;kySo();const n0=log.length;anTrang();dispatchEvent(new Event('pagehide'));
+   kq.daXongKhongGui=dem('a320_bo_giua',n0).length===0&&dem('a320_xong').length===1;
+   ket.querySelector('.gop-y').click();document.getElementById('gy-dong').click();ket.style.display='none';
+   tatCa();const n1=log.length;batCa('de');
+   MUC[Object.keys(MUC)[0]]&&moThe(Object.keys(MUC)[0]);const g=theEl.querySelector('.gop-y');if(g){g.click();document.getElementById('gy-dong').click();}
+   kq.gopY=dem('a320_gop_y').map(x=>x[2].noi).join()==='ket_qua,menu';
+   anTrang();kq.caMoiGuiLai=dem('a320_bo_giua',n1).length===1;kq.log=log.map(x=>x[1]);
+  }finally{tatCa();delete document.visibilityState;if(cu)window.gtag=cu;else delete window.gtag;}
+  kq.tatCa=['dungMotLan','thamSo','daXongKhongGui','gopY','caMoiGuiLai'].every(k=>kq[k]);return kq;},
  async tuKiemGio(){const kq={},cho=ms=>new Promise(r=>setTimeout(r,ms));batCa('thuong');await cho(300);
   hoi.style.display='flex';gioCa();const g1=gioCa();await cho(600);kq.dungKhiMoBang=Math.abs(gioCa()-g1)<.01;hoi.style.display='none';
   const g2=gioCa();await cho(400);kq.chayLaiKhiDong=gioCa()>g2&&Math.abs(g2-g1)<.5;
