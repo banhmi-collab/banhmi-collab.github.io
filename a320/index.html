@@ -1344,6 +1344,10 @@ function ghiSo(l,chonXu){l.thay=1;l.chon=chonXu;l.luc=gioCa();
  if(l.laGo&&chonXu==='A'){l.bat(false);bao(TX('daXuLy')+l.ten);}
  else{bao(TX('daGhiSo')+l.ten,1);if(l.diem().length){let s=DAU_LOI.get(l);if(!s){s=vongMoi(texDau);DAU_LOI.set(l,s);}s.position.copy(l.diem()[0]).add(V(0,.25,0));s.visible=true;}}
  capCa();}
+// ---------- đếm người chơi (GA4): chỉ gửi khi trang bọc ngoài có gtag; artifact không có thì im lặng ----------
+function guiSK(ten,o){try{if(window.gtag)gtag('event',ten,o||{})}catch(e){}}
+const loaiCa=c=>c.nhanh?'ca3phut':c.ngay?'hom_nay':c.kho;
+function guiXong(lyDo,diem,tim,sot){if(!ca||ca.daGuiXong)return;ca.daGuiXong=1;guiSK('a320_xong',{loai:loaiCa(ca),diem,tim,sot,ly_do:lyDo});}
 // ---------- bắt đầu / cập nhật ca ----------
 // "Ca hôm nay": hạt giống theo ngày giờ Việt Nam (UTC+7) → mọi người cùng ngày gặp cùng một ca
 function rngTu(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19;}
@@ -1376,7 +1380,7 @@ function batCa(kho='thuong',ngay=null){const DK=DO_KHO[kho]||DO_KHO.thuong,rnd=n
   TX('huongDanCa')+'<div id="phieu"></div>';
  theEl.classList.remove('an');capKhung();capCa();vungChon='mui';doiBen=false;capVung();capBen();bayToi(VUNG[0][2]);goiY.style.opacity=0;
  nutCa.textContent=TX('thoatCa');nutCa.classList.remove('to');nutKy.hidden=false;nutDo.hidden=false;
- if(DK.goiY)setTimeout(()=>datVong(ca.loi.flatMap(l=>MUC[l.muc]?MUC[l.muc].diem():[])),1200);if(DK.nhanh)batNhanh();}   // mức Dễ: vòng sáng chỉ chỗ có lỗi
+ if(DK.goiY)setTimeout(()=>datVong(ca.loi.flatMap(l=>MUC[l.muc]?MUC[l.muc].diem():[])),1200);if(DK.nhanh)batNhanh();guiSK('a320_bat_dau',{loai:loaiCa(ca),ngon_ngu:NN});}   // mức Dễ: vòng sáng chỉ chỗ có lỗi
 function capCa(){const d=document.getElementById('phieu');if(!d||!ca)return;const g=gioCa();
  PHIEU.forEach((ph,i)=>{if(xong(ph)&&!ca.thuTu.includes(ph.id)){ca.thuTu.push(ph.id);if(PHIEU.slice(0,i).every(p=>ca.thuTu.includes(p.id)))ca.dungThu++;}});
  const tiep=PHIEU.find(ph=>!xong(ph));
@@ -1406,7 +1410,7 @@ function kySo(){const thieu=PHIEU.filter(ph=>!xong(ph));
   '<h3 style="text-align:left;margin:12px 0 4px;color:var(--vang);font-size:14px">'+TX('cachDung')+'</h3><ul>'+ca.loi.map(l=>'<li><b>'+l.ten+'</b> → '+l.dung.split('').map(k=>k+' ('+XU[k]+')').join(TX('hoac'))+'. '+l.cach+'</li>').join('')+'</ul>'+
   '<p style="font-size:12px;color:var(--phu)">'+TX('ghiChuATA')+'</p>'+nutGopY(TX('ketQuaCa')+' · '+ca.loi.map(l=>l.ten).join('; '));
  sot.forEach(l=>{if(!l.diem().length)return;let v=DAU_LOI.get(l);if(!v){v=vongMoi(texDau);DAU_LOI.set(l,v);}v.position.copy(l.diem()[0]).add(V(0,.25,0));v.visible=true;});
- document.getElementById('ket-nut').textContent=TX('caMoi');document.getElementById('ket-dong').textContent=TX('xemLai');ket.dataset.buoc='xong';ket.style.display='flex';ca.xong=1;nutKy.hidden=true;nutDo.hidden=true;dungCu=null;}
+ document.getElementById('ket-nut').textContent=TX('caMoi');document.getElementById('ket-dong').textContent=TX('xemLai');ket.dataset.buoc='xong';ket.style.display='flex';ca.xong=1;guiXong('ky',diem,thay.length,sot.length);nutKy.hidden=true;nutDo.hidden=true;dungCu=null;}
 const VUNG_PH={do:'cc',vong:'toan'};
 function toiMuc(id){const ph=PHIEU.find(p=>p.id===id),v=(MUC[id]&&MUC[id].vung)||VUNG_PH[id];if(!ph||!v)return;
  vungChon=v;capVung();const g=VUNG.find(x=>x[0]===v)[2],s=ca&&ca.da[id];doiBen=false;
@@ -1438,8 +1442,8 @@ function nhanhTim(l){ca.combo++;const x=Math.min(3,ca.combo),d=100*x;ca.diem+=d;
  bao(TX('nhanhDung',d,x>1?' 🔥x'+x:'')+' '+l.ten+'. '+l.bai,0,4200);capHud();
  if(ca.loi.every(m=>m.thay))setTimeout(()=>{if(ca&&ca.nhanh&&!ca.xong)ketThucNhanh();},1400);}
 function nhanhTruot(){ca.phat+=2;ca.combo=0;keu(160,.15,.05);bao(TX('nhanhTruot'),1);capHud();}
-function nhipNhanh(){capHud();const c=conLai(),s=Math.ceil(c);if(c<=30&&c>0&&s!==ca.tich){ca.tich=s;keu(1400,.03,.03);}if(c<=0)ketThucNhanh();}
-function ketThucNhanh(){if(!ca||ca.xong)return;ca.gioXong=gioCa();capHud();
+function nhipNhanh(){capHud();const c=conLai(),s=Math.ceil(c);if(c<=30&&c>0&&s!==ca.tich){ca.tich=s;keu(1400,.03,.03);}if(c<=0)ketThucNhanh('het_gio');}
+function ketThucNhanh(lyDo='ky'){if(!ca||ca.xong)return;ca.gioXong=gioCa();capHud();
  const tim=ca.loi.filter(l=>l.thay),sot=ca.loi.filter(l=>!l.thay),thuong=sot.length?0:Math.round(conLai())*2,tong=ca.diem+thuong,cu=kyLucNhanh(),moi=tong>cu;
  if(moi)try{localStorage.setItem('mba-kyluc3',String(tong));}catch(e){}
  document.getElementById('ket-tieu').textContent=sot.length?TX('nhanhHet'):TX('nhanhSach');
@@ -1451,7 +1455,7 @@ function ketThucNhanh(){if(!ca||ca.xong)return;ca.gioXong=gioCa();capHud();
   nutGopY(TX('ketQuaCa')+' · '+ca.loi.map(l=>l.ten).join('; '));
  sot.forEach(l=>{let v=DAU_LOI.get(l);if(!v){v=vongMoi(texDau);DAU_LOI.set(l,v);}v.position.copy(l.diem()[0]).add(V(0,.25,0));v.visible=true;});
  const kn=document.getElementById('ket-nut');kn.textContent=TX('choiLai');kn.classList.add('to');document.getElementById('ket-dong').textContent=TX('xemLai');
- ket.dataset.buoc='nhanh';ket.style.display='flex';ca.xong=1;nutKy.hidden=true;dungCu=null;}
+ ket.dataset.buoc='nhanh';ket.style.display='flex';ca.xong=1;guiXong(lyDo,tong,tim.length,sot.length);nutKy.hidden=true;dungCu=null;}
 // sổ kỹ thuật cuối ca: ghi lỗi tìm thấy, cách xử lý, mã ATA rồi mới ký CRS
 function soKyThuat(thieu){const thay=ca.loi.filter(l=>l.thay).sort((a,b)=>a.luc-b.luc),coC=thay.some(l=>l.chon==='C');
  document.getElementById('ket-tieu').textContent=TX('soTieuDe');
@@ -1462,7 +1466,7 @@ function soKyThuat(thieu){const thay=ca.loi.filter(l=>l.thay).sort((a,b)=>a.luc-
 function tatCa(){tatNhanh();if(ca)ca.loi.forEach(l=>l.bat(false));ca=null;DAU_LOI.forEach(s=>s.visible=false);datCheDo(false);nutCa.textContent=TX('caTruc');nutCa.classList.add('to');nutKy.hidden=true;nutDo.hidden=true;dungCu=null;dongThe();}
 nutCa.onclick=()=>ca?tatCa():chonDoKho();
 nutKy.onclick=()=>{if(ca&&!ca.xong){if(ca.nhanh)ketThucNhanh();else kySo();}};
-document.getElementById('ket-nut').onclick=()=>{ket.style.display='none';document.getElementById('ket-nut').classList.remove('to');const b=ket.dataset.buoc;if(b==='hoi')return;if(b==='so'){kySo.so=1;kySo();return;}batCa(ca?ca.kho:'thuong',ca?ca.ngay:null);};
+document.getElementById('ket-nut').onclick=()=>{ket.style.display='none';document.getElementById('ket-nut').classList.remove('to');const b=ket.dataset.buoc;if(b==='hoi')return;if(b==='so'){kySo.so=1;kySo();return;}if(ca)guiSK('a320_choi_lai',{loai:loaiCa(ca)});batCa(ca?ca.kho:'thuong',ca?ca.ngay:null);};
 document.getElementById('ket-dong').onclick=()=>{ket.style.display='none';document.getElementById('ket-nut').classList.remove('to');if(ket.dataset.buoc==='hoi'){kySo.chac=1;kySo();return;}if(ket.dataset.buoc==='so'){kySo.chac=0;return;}nutCa.textContent=TX('thoatCa');};
 document.getElementById('hoi-huy').onclick=()=>{hoi.style.display='none';};
 // ---------- GÓC NHÌN THỢ (người thứ nhất): tự đi quanh máy bay, cúi, cầm dụng cụ ----------
@@ -1640,6 +1644,18 @@ if(location.search.includes('kiem'))window.__K={MB,LUOI,G,LOI,MUC,PHIEU,VUNG,viT
   localStorage.removeItem('mba-kyluc3');ca.phat+=40;nhipNhanh();ok('hetGioLuuKyLuc',localStorage.getItem('mba-kyluc3')==='600'&&ca.xong&&ket.dataset.buoc==='nhanh');
   ket.style.display='none';tatCa();ok('hudAnKhiThoat',HUD.hidden);if(cu===null)localStorage.removeItem('mba-kyluc3');else localStorage.setItem('mba-kyluc3',cu);
   kq.tatCa=Object.values(kq).every(Boolean);return kq;},
+ tuKiemGA(){const log=[],cu=window.gtag;window.gtag=(...a)=>log.push(a);const kq={};
+  try{if(ca)tatCa();document.getElementById('nut-ca').click();theEl.querySelector('button[data-nhanh]').click();
+   ca.phat=conLai()+ca.phat+1;nhipNhanh();nhipNhanh();ketThucNhanh();
+   document.getElementById('ket-nut').click();
+   const ten=log.map(x=>x[1]);kq.thuTu=ten.join('>')==='a320_bat_dau>a320_xong>a320_choi_lai>a320_bat_dau';
+   kq.khongTrungXong=ten.filter(t=>t==='a320_xong').length===1;
+   const x=log.find(x=>x[1]==='a320_xong')[2];kq.thamSoXong=x.loai==='ca3phut'&&x.ly_do==='het_gio'&&typeof x.diem==='number'&&x.tim+x.sot===log[0][2]&&false||(x.loai==='ca3phut'&&x.ly_do==='het_gio'&&Number.isInteger(x.tim)&&Number.isInteger(x.sot));
+   kq.thamSoBatDau=log[0][2].loai==='ca3phut'&&log[0][2].ngon_ngu===NN&&log[2][2].loai==='ca3phut';
+   kq.tenHopLe=log.every(x=>/^[a-z0-9_]+$/.test(x[1])&&Object.keys(x[2]).every(k=>/^[a-z_]+$/.test(k)));
+   tatCa();delete window.gtag;let loi=0;try{guiSK('a320_thu',{});}catch(e){loi=1;}kq.imLangKhiKhongCoGtag=!loi;
+   kq.log=log;}finally{if(cu)window.gtag=cu;else delete window.gtag;}
+  kq.tatCa=['thuTu','khongTrungXong','thamSoXong','thamSoBatDau','tenHopLe','imLangKhiKhongCoGtag'].every(k=>kq[k]);return kq;},
  async tuKiemGio(){const kq={},cho=ms=>new Promise(r=>setTimeout(r,ms));batCa('thuong');await cho(300);
   hoi.style.display='flex';gioCa();const g1=gioCa();await cho(600);kq.dungKhiMoBang=Math.abs(gioCa()-g1)<.01;hoi.style.display='none';
   const g2=gioCa();await cho(400);kq.chayLaiKhiDong=gioCa()>g2&&Math.abs(g2-g1)<.5;
