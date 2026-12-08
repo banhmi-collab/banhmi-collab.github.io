@@ -2501,13 +2501,15 @@ function thuongHen(loai, tien, tran = 1) {
 }
 
 // ── Quà mỗi ngày: vào game ngày liên tiếp thì quà to dần ───────────────────
-let quaDaNhan = null;
+let quaDaNhan = null, quaChoHD = false;
 function quaNgay() {
   donHenNgay();
   let v = {};
   try { v = JSON.parse(localStorage.getItem(KHOA_NGAY)) || {}; } catch { /* máy chặn lưu thì thôi */ }
   const hom = new Date().toDateString(), qua = ngayLech(-1);
   if (v.ngay === hom || quaDaNhan === hom) return tiepHang();
+  // vc22/#90 (2/12): người mới đang hướng dẫn thì quà ngày chờ xong hướng dẫn rồi mới hiện (trước đây chen giữa bước "Bấm Hết tháng").
+  if (!hdXong && !(st?.thang >= 1)) { quaChoHD = true; return tiepHang(); }   // ván đã qua tháng 1 (ván cũ thiếu cờ hướng dẫn) vẫn nhận quà
   const chuoi = v.ngay === qua ? (v.chuoi || 0) + 1 : 1;
   const tien = n => 200 + 100 * Math.min(n - 1, 5);
   $('#quaChuoi').innerHTML = [1, 2, 3, 4, 5, 6, 7].map(i => `<span class="${i < chuoi ? 'co' : ''} ${i === Math.min(chuoi, 7) ? 'hom-nay' : ''}" aria-label="Ngày ${i}${i === 3 ? ': quà trang trí' : i === 7 ? ': khách hiếm' : ': tiền'}${i < chuoi ? ', đã nhận' : ''}"><b>${i < chuoi ? '✓' : i === 3 ? bieuTuong('qua') : i === 7 ? bieuTuong('sao') : bieuTuong('tien')}</b><small>${i}</small></span>`).join('');
@@ -2551,6 +2553,7 @@ try { hdXong = localStorage.getItem(KHOA_HD) === 'xong'; } catch { /* máy chặ
 function xongHuongDan() {
   if (hdXong) return;
   hdXong = true;
+  if (quaChoHD) { quaChoHD = false; setTimeout(() => xepHang(quaNgay), 1500); }
   try { localStorage.setItem(KHOA_HD, 'xong'); } catch { /* bỏ qua */ }
   $('#hd').classList.remove('hien');
   ghi('xong_huong_dan');
@@ -3453,7 +3456,7 @@ $('#anhBia').innerHTML = `<svg viewBox="-330 -300 660 360">`
   function nhacViec(){
     if(viec.hidden)return;viec.classList.remove("nhac42");void viec.offsetWidth;viec.classList.add("nhac42");
     try{if(navigator.userActivation?.hasBeenActive!==false)navigator.vibrate?.(60);}catch{ /* Máy không rung vẫn thấy khung nháy. */ }
-    noi("“Anh chị chọn giúp em góc học trước nha, xong là sang tháng 2 liền!”");
+    noi("“Anh chị chọn giúp em góc học trước nha, xong là sang tháng mới liền!”");
   }
   const hetCu=hetThang;if(coThang2)hetThang=function(...a){if(st?.thang===1&&!st.web42Thang2Xong){const daHien=!viec.hidden;choKetThang={van:st,a};henGocHoc();if(daHien)nhacViec();return;}return hetCu(...a);};
 

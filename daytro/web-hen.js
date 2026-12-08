@@ -7,7 +7,7 @@
     rac: 'Cô Năm hẹn dọn xóm. 5 bãi rác đầu tiên được thêm 20.000đ mỗi bãi.',
     sua: 'Chú Sáu hẹn ghé. Sự cố đầu tiên bạn bấm sửa được miễn phí.',
     lau: 'Linh hẹn ghé xem cửa sổ, sẽ có thêm một việc Lau thưởng 100.000đ.',
-    qua: 'Cô Năm để dành một món treo tường còn thiếu cho bạn. Ghé lấy nha! Đủ bộ rồi thì nhận 100.000đ.',
+    qua: 'Cô Năm để dành một món treo tường còn thiếu cho bạn. Ghé lấy nha! Đủ bộ rồi thì được thưởng 100k vào két.',
   };
   for (const mau of HEN_MAI) if (loi[mau.ma]) mau.loi = loi[mau.ma];
   const mauCu = mauHen;

@@ -63,6 +63,9 @@
     k.append(the('b','','Ngày mai ở xóm'));
     if(ch)k.append(the('p','web80-linh','💌 Ngày mai: '+NHA[ch-2]));
     if(hen)k.append(the('p','web80-hen','🏠 Ngày mai: '+hen));
+    // #83: 1 dòng rau đang lớn / cá chờ ăn (nút Hoạt động). Không có gì thì không thêm.
+    // 2/12: TẠM TẮT tới khi đọc xong số #88 (~8/12) để không lẫn số; bật lại bằng cau-hinh-web.json → cozy83.ngayMai:true.
+    try{const d=window.CozyWeb?.batNgayMai?.()?(window.CozyWeb?.ngayMai?.()||[]):[];if(d.length)k.append(the('p','web83-goc',d.join(' · ')));}catch{}
     const gio=the('p','web80-gio','');
     const thang=(typeof st!=='undefined'&&Number.isInteger(st?.thang)?st.thang:0)+1;
     const veGio=()=>{gio.textContent='🎮 Tháng '+thang+' mở lại sau '+conLai();};

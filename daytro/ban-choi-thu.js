@@ -231,7 +231,7 @@
     const url=new URL(cauHinh.mayChu);
     if(url.protocol!=='https:'||url.pathname!=='/'||url.username||url.password)throw Error('Chưa bật mua tự động');
     let r;try{r=await fetch(url.origin+duong,{method:than?'POST':'GET',headers:than?{'Content-Type':'application/json'}:{},body:than?JSON.stringify(than):undefined,cache:'no-store',signal:AbortSignal.timeout(10000)});}catch{throw loiKetNoi();}
-    if(r.status>=500)throw loiKetNoi();
+    if(r.status>=500)throw Object.assign(loiKetNoi(),{status:r.status});
     let d;try{d=await r.json();}catch{if(r.ok)throw Error('Máy chủ trả dữ liệu chưa hợp lệ. Bạn thử lại hoặc nhắn Warm Jar nhé.');d={};}
     if(!r.ok){
       const loi=typeof d?.loi==='string'?d.loi:'';
@@ -272,6 +272,8 @@
     nhacTrongApp(h);if(loi)chu(h,loi,'web-loi');
     chu(h,'Nhờ Warm Jar kiểm tra đơn');hienQR(h,n,W.GIA[goi],ma);duPhong(h,goi,ma);dongNut(h,true);
   }
+  // #93: máy chủ vẫn tự mở đơn trong 24 giờ kể từ lúc tạo (tuMoDen), dù mã QR quá 30 phút.
+  const hanMo=(d,k={})=>Number.isFinite(k?.tuMoDen)?k.tuMoDen:Number.isFinite(d?.tuMoDen)?d.tuMoDen:Number(d?.hetHan)+23.5*3600000;
   async function choDon(d,h,phien,bao) {
     if(phien!==luot)return;
     donNen.get(d.ma)?.();
@@ -280,6 +282,7 @@
     const doiAnHien=()=>{clearTimeout(hen);if(!document.hidden)void hoi();};
     const hoi=async()=>{
       if(daDung||phien!==luot||document.hidden||dangHoi)return;
+      if(Date.now()>hanMo(d)){dung();bao.textContent='Đơn đã quá 24 giờ. Nếu đã chuyển, nhắn mã đơn để Warm Jar kiểm tra.';return;}
       dangHoi=true;h.__dangHoiTien=true;
       try {
         const k=await api('/api/don/'+d.ma);
@@ -291,12 +294,14 @@
           dung();
           moQuyen(quyen.goi,{maDayDu:d.ma,...(quyen.traLuc?{traLuc:quyen.traLuc}:{})},'tu_dong',h);return;
         }
-        const tuMoDen=Number.isFinite(k.tuMoDen)?k.tuMoDen:Number.isFinite(d.tuMoDen)?d.tuMoDen:d.hetHan+23.5*3600000;
-        if(Date.now()>tuMoDen){dung();bao.textContent='Đơn đã quá 24 giờ. Nếu đã chuyển, nhắn mã đơn để Warm Jar kiểm tra.';return;}
+        if(Date.now()>hanMo(d,k)){dung();bao.textContent='Đơn đã quá 24 giờ. Nếu đã chuyển, nhắn mã đơn để Warm Jar kiểm tra.';return;}
         const daHetHan=k.hetHan||Date.now()>=d.hetHan;
         if(daHetHan)bao.textContent='Nếu đã chuyển, game sẽ tự mở khi tiền về (trong 24 giờ). Giữ mã đơn, đừng chuyển lại.';
         hen=setTimeout(hoi,daHetHan?60000:4000);
-      }catch(e){if(daDung||phien!==luot)return;dung();if(e.ketNoi)hienMaTay(h,d.goi,d.ma,d.nganHang,e.message);else {bao.textContent=e.message;bao.classList.add('web-loi');if(e.ma==='du_may')hoTroDuMay(h,d.ma);}}
+      }catch(e){if(daDung||phien!==luot)return;
+        // #93: máy chủ bận (429) hoặc lỗi tạm (5xx) thì chờ 1 phút hỏi lại, không bỏ đơn đang chờ.
+        if(e.status===429||e.status>=500){bao.textContent='Máy chủ đang bận, game tự kiểm lại sau 1 phút. Đơn vẫn giữ, đừng chuyển lại.';hen=setTimeout(hoi,60000);return;}
+        dung();if(e.ketNoi)hienMaTay(h,d.goi,d.ma,d.nganHang,e.message);else {bao.textContent=e.message;bao.classList.add('web-loi');if(e.ma==='du_may')hoTroDuMay(h,d.ma);}}
       finally{dangHoi=false;h.__dangHoiTien=false;}
     };
     dungHoiDon=dung;document.addEventListener('visibilitychange',doiAnHien);await hoi();
@@ -349,7 +354,7 @@
   // Việc 1 (3/11): 83% người tạo đơn không bấm gì ở màn QR; nói rõ ai nhận tiền và có người giúp nếu chưa mở.
   function camKet(h) {
     const a=document.createElement('aside');a.className='web-tin';a.dataset.camKet='';const sau=h.querySelector('.web-tt-nut');if(sau)sau.before(a);else h.append(a);
-    chu(a,'✓ Hơn 100 người chơi đã mua · game tự mở khi tiền về');
+    {const n=Math.floor(Number(cauHinh.daMoDayDu)/10)*10;chu(a,(n>=20?'✓ Hơn '+n+' chủ trọ đã mở bản đầy đủ · ':'✓ ')+'game tự mở khi tiền về');}   // 8/12: cùng số với màn nghỉ (daMo), trước ghi cứng 100
     chu(a,'Quét được bằng app ngân hàng, MoMo hoặc ZaloPay · giữ nguyên nội dung chuyển khoản');
     const p=chu(a,'Đã chuyển mà chưa mở? ');
     const l=document.createElement('a');l.href=/^https:\/\//.test(cauHinh.lienHe||'')?cauHinh.lienHe:'https://www.facebook.com/groups/xomtrowarmjar';l.target='_blank';l.rel='noopener noreferrer';l.textContent='Nhắn Warm Jar';p.append(l,' kèm ảnh chuyển khoản, mình mở giúp.');
@@ -383,6 +388,7 @@
       luuWeb(K_DON,d);
       h.classList.add('web-tu-dong');h.firstChild.textContent=ten(goi)+' · '+d.soTien.toLocaleString('vi-VN')+'đ';
       if(Date.now()<d.hetHan){hienQR(h,d.nganHang,d.soTien,d.noiDung,true);camKet(h);}
+      else if(Date.now()<=hanMo(d)){chu(h,'Đơn vẫn còn, chuyển đúng mã là game tự mở.').dataset.donVanCon='';hienQR(h,d.nganHang,d.soTien,d.noiDung,true);camKet(h);}
       else chu(h,'Đơn cũ hết hạn; kiểm tra trước khi tạo đơn mới.');
       const bao=chu(h,'Đang chờ tiền về… game tự mở sau vài giây');bao.setAttribute('role','status');bao.dataset.trangThai='';
       chu(h,d.ma,'web-ma');if(!W.thanhToanDe){buocMua(h,d.ma);saoChep(h,'Sao chép mã đơn',d.ma);}
@@ -553,8 +559,10 @@
     const het=daHet||(st?.thang>=MIEN_PHI);
     // Nhóm B mở từ Cửa hàng: mai vẫn chơi miễn phí được, không nói là đã hết.
     const conMienPhi=!daHet&&het&&nhomHienTai()==='B';
-    const h=bang(conMienPhi?'Mở bản đầy đủ':het?'Hết bản chơi thử rồi!':'Bạn đang chơi miễn phí '+MIEN_PHI+' tháng đầu');h.parentNode.id='hetBanThu';
-    chu(h,conMienPhi?'Mỗi ngày bạn vẫn chơi miễn phí được. Mở bản đầy đủ để chơi không giới hạn, tiếp tục đúng ván này. Các gói trang trí mua riêng.':het?'Bạn đã giữ dãy trọ của bà qua '+MIEN_PHI+' tháng đầu. Mở bản đầy đủ trên web để chơi tiếp ván này. Các gói trang trí mua riêng.':'Mở bản đầy đủ bất cứ lúc nào để chơi không giới hạn. Các gói trang trí mua riêng.');
+    // #94: nhóm B (chặn theo ngày) ghi đúng luật thật: MIEN_PHI tháng đầu + mỗi ngày 1 lượt tháng (luotNgay), mở lại 0:00 giờ máy.
+    const moiNgay=nhomHienTai()==='B',luatNgay=MIEN_PHI+' tháng đầu chơi thoải mái, sau đó mỗi ngày chơi thêm 1 tháng (mở lại lúc 0:00). ';
+    const h=bang(conMienPhi?'Mở bản đầy đủ':het?'Hết bản chơi thử rồi!':moiNgay?'Bạn đang chơi miễn phí':'Bạn đang chơi miễn phí '+MIEN_PHI+' tháng đầu');h.parentNode.id='hetBanThu';
+    chu(h,conMienPhi?'Mỗi ngày bạn vẫn chơi miễn phí thêm 1 tháng (mở lại lúc 0:00). Mở bản đầy đủ để chơi không giới hạn, tiếp tục đúng ván này. Các gói trang trí mua riêng.':het?'Bạn đã giữ dãy trọ của bà qua '+MIEN_PHI+' tháng đầu. Mở bản đầy đủ trên web để chơi tiếp ván này. Các gói trang trí mua riêng.':(moiNgay?luatNgay:'')+'Mở bản đầy đủ bất cứ lúc nào để chơi không giới hạn. Các gói trang trí mua riêng.');
     if(het){vanCuaBan(h);conCho(h);}
     nutChinh(h);
     thuGon(h,d=>{khoiCombo(d);gioiThieuGoi(d);(W.themVaoManMua||[]).forEach(f=>{try{f(d,{dayDu:false});}catch{}});});
@@ -630,6 +638,13 @@
     doWeb('web_ung_ho_mo');const h=bang('Ủng hộ Warm Jar'),p=luot;
     h.classList.add('web-ung-ho');await sanSang;if(p!==luot)return;
     chu(h,'Thích game thì mời mình ly trà sữa nha. Không bắt buộc, chơi game là vui rồi.');
+    // #94: bước giới thiệu trước, bấm "Ủng hộ" mới hiện mức + QR; không chọn sẵn mức nào.
+    const gt=document.createElement('div');gt.className='web-ung-ho-gt';h.append(gt);
+    chu(gt,'Ủng hộ là tùy tâm, không mở khoá gì trong game.');
+    chu(gt,dayDu()?'Bạn đã có Bản đầy đủ rồi, ủng hộ chỉ là lời cảm ơn nhóm làm game.':'Khác với Bản đầy đủ '+W.GIA.web_day_du.toLocaleString('vi-VN')+'đ trong Cửa hàng (mở chơi không giới hạn).');
+    nut(gt,'Ủng hộ',()=>{if(p===luot)buoc2();});dongNut(gt);
+    function buoc2(){
+    gt.remove();
     const muc=document.createElement('div');muc.className='web-muc-ung-ho';muc.setAttribute('role','group');muc.setAttribute('aria-label','Chọn mức ủng hộ');h.append(muc);
     const ds=[];
     for(const [tien,nhan] of [[10000,'🧋 Ly trà đá · 10.000đ'],[20000,'🧋 Ly trà sữa · 20.000đ'],[50000,'🍜 Tô bún · 50.000đ']]){
@@ -638,7 +653,7 @@
     const nhan=document.createElement('label');nhan.textContent='Tự nhập số khác (5.000–500.000đ)';h.append(nhan);
     const o=document.createElement('input');o.type='number';o.inputMode='numeric';o.min='5000';o.max='500000';o.step='1';o.setAttribute('aria-label','Tự nhập số khác');nhan.append(o);
     const bao=chu(h,'','web-loi');bao.setAttribute('role','status');
-    const qr=document.createElement('div');qr.className='web-ung-ho-qr';h.append(qr);
+    const qr=document.createElement('div');qr.className='web-ung-ho-qr';h.append(qr);chu(qr,'Chọn một mức ở trên để hiện mã QR.','web-ghichu');
     function chon(tien,loai,doLuot=true){
       ds.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.muc)===loai)));
       qr.replaceChildren();hienQR(qr,nganHang,tien,'UNG HO WARMJAR',true,'Số tiền: ');
@@ -647,8 +662,8 @@
     function docTien(){const tien=Number(o.value);return /^\d+$/.test(o.value)&&Number.isSafeInteger(tien)&&tien>=5000&&tien<=500000?tien:null;}
     o.oninput=()=>{const tien=docTien(),dung=tien!==null;bao.textContent=dung||!o.value?'':'Bạn nhập số nguyên từ 5.000đ đến 500.000đ nhé';o.setAttribute('aria-invalid',String(!dung&&!!o.value));if(dung)chon(tien,'tu_nhap',false);};
     o.onchange=()=>{o.oninput();if(docTien()!==null)doWeb('web_ung_ho_chon',{muc:'tu_nhap'});};
-    chon(20000,20000,false);
     if(cauHinh.kofi)lienKet(h,'Ủng hộ qua Ko-fi',cauHinh.kofi);dongNut(h);
+    }
   }
   const ungHo=nut(caiDat,'Ủng hộ Warm Jar',moUngHo,'lai');
   ungHo.innerHTML=bieuTuong('qua')+'<span>Ủng hộ Warm Jar</span>';
@@ -671,8 +686,10 @@
       const k=await api('/api/don/'+d.ma);
       if(doc(K_DON)?.ma!==d.ma)return;
       if(k.daTra){const quyen=await api('/api/don/'+d.ma+'/khoi-phuc',{maMay:await maMay()});if(quyen.daTra&&quyen.goi===d.goi)moQuyen(d.goi,{maDayDu:d.ma},'tu_dong');}
-      else if(k.hetHan||!Number.isFinite(d.hetHan)||Date.now()>=d.hetHan){localStorage.removeItem(K_DON);W.thanhToanDe.nhacDon('',()=>mua(d.goi),true,true,goiChu(d.goi));}
-      else W.thanhToanDe.nhacDon(d.ma,()=>mua(d.goi),true,false,goiChu(d.goi));
-    }catch{if(doc(K_DON)?.ma===d.ma)W.thanhToanDe.nhacDon(d.ma,()=>mua(d.goi),false,false,goiChu(d.goi));}
+      else if(!Number.isFinite(d.hetHan)||Date.now()>hanMo(d,k)){try{localStorage.removeItem(K_DON);}catch{}W.thanhToanDe.nhacDon('',()=>mua(d.goi),true,true,goiChu(d.goi));}
+      // #93: quá 30 phút nhưng còn trong 24 giờ thì giữ đơn trên máy và tiếp tục kiểm ngầm.
+      else if(k.hetHan||Date.now()>=d.hetHan){theoDoiNen(d);W.thanhToanDe.nhacDon(d.ma,()=>mua(d.goi),true,false,goiChu(d.goi));}
+      else {theoDoiNen(d);W.thanhToanDe.nhacDon(d.ma,()=>mua(d.goi),true,false,goiChu(d.goi));}
+    }catch{if(doc(K_DON)?.ma===d.ma){theoDoiNen(d);W.thanhToanDe.nhacDon(d.ma,()=>mua(d.goi),false,false,goiChu(d.goi));}}
   });
 })();

@@ -190,7 +190,7 @@
   function nhacViec(){
     if(viec.hidden)return;viec.classList.remove("nhac42");void viec.offsetWidth;viec.classList.add("nhac42");
     try{if(navigator.userActivation?.hasBeenActive!==false)navigator.vibrate?.(60);}catch{ /* Máy không rung vẫn thấy khung nháy. */ }
-    noi("“Anh chị chọn giúp em góc học trước nha, xong là sang tháng 2 liền!”");
+    noi("“Anh chị chọn giúp em góc học trước nha, xong là sang tháng mới liền!”");
   }
   const hetCu=hetThang;if(coThang2)hetThang=function(...a){if(st?.thang===1&&!st.web42Thang2Xong){const daHien=!viec.hidden;choKetThang={van:st,a};henGocHoc();if(daHien)nhacViec();return;}return hetCu(...a);};
 

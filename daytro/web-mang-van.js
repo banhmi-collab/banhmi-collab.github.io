@@ -37,13 +37,89 @@
       const ab={mn,luot:vat(luot)?{moc:luot.moc,daDung:luot.daDung}:null};return abHopLe(ab)?ab:{mn,luot:null};
     }catch{return null;}
   }
-  function goiVan(v,phu,ab=null){
+  // #83 Hoạt động + #84 Trò vui (19/11): đi theo ván trong trường riêng `cozy`, chỉ link web.
+  // Mã DTV1 cho app không mang (app bỏ qua trường lạ nhưng kiểm cả gói, xem app-nhan-van.js sachSau/GIU).
+  // Dựng lại từng khoá từ trường đã biết, kiểu chặt; khoá hỏng thì bỏ riêng khoá đó, ván chính vẫn nhận.
+  const COZY=['day-tro-83-rau','day-tro-83-ca','day-tro-83-phoi','day-tro-83-hem','day-tro-83-xem','day-tro-84'],COZY_MAX=4000;
+  const RAU=['muong','ca','ot'];
+  const ngayHL=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v);
+  const sai=()=>{throw Error('cozy');};
+  const tuyNgay=(o,r,k)=>{if(o[k]!=null){if(!ngayHL(o[k]))sai();r[k]=o[k];}};
+  const tuySo=(o,r,k,a,b)=>{if(o[k]!=null){if(!nguyen(o[k],a,b))sai();r[k]=o[k];}};
+  const dem=o=>{if(o==null)return {};if(!vat(o))sai();const r={};for(const [k,n] of Object.entries(o)){if(!RAU.includes(k)||!nguyen(n,0,100000))sai();r[k]=n;}return r;};
+  const co1=(o,r,k)=>{if(o[k]!=null){if(o[k]!==1&&o[k]!==true)sai();r[k]=1;}};
+  const LOC_COZY={
+    'day-tro-83-rau':v=>{
+      if(!Array.isArray(v.chau)||v.chau.length!==3)sai();
+      const r={chau:v.chau.map(c=>{
+        if(!vat(c)||typeof c.mo!=='boolean')sai();const o={mo:c.mo};if(c.mua===true)o.mua=true;
+        // gieo = mốc Date.now tuyệt đối: sang máy khác rau vẫn chín đúng giờ.
+        if(c.loai!=null){if(!RAU.includes(c.loai)||!nguyen(c.gieo,0,1e14))sai();o.loai=c.loai;o.gieo=c.gieo;}
+        if(c.tienNgay!=null){if(!ngayHL(c.tienNgay)||!nguyen(c.tienLan??0,0,100))sai();o.tienNgay=c.tienNgay;o.tienLan=c.tienLan??0;}
+        return o;
+      }),gio:dem(v.gio),daHai:dem(v.daHai)};
+      tuyNgay(v,r,'ve');return r;
+    },
+    'day-tro-83-ca':v=>{
+      const r={};
+      if(v.ngayChoi!=null){if(!Array.isArray(v.ngayChoi)||v.ngayChoi.length>3||!v.ngayChoi.every(ngayHL))sai();r.ngayChoi=[...v.ngayChoi];}
+      if(v.ds!=null){if(!Array.isArray(v.ds)||v.ds.length>2)sai();r.ds=v.ds.map(c=>{if(!vat(c)||typeof c.ten!=='string'||c.ten.length>24||/[<>]/.test(c.ten)||!nguyen(c.nac,0,5))sai();return {ten:c.ten,nac:c.nac};});}
+      if(v.trangTri!=null){if(!Array.isArray(v.trangTri)||v.trangTri.length>2||v.trangTri.some(x=>!['lau','rong'].includes(x))||new Set(v.trangTri).size!==v.trangTri.length)sai();r.trangTri=[...v.trangTri];}
+      tuyNgay(v,r,'nhan');tuyNgay(v,r,'anCuoi');tuySo(v,r,'chuoi',0,100000);return r;
+    },
+    'day-tro-83-phoi':v=>{const r={};tuyNgay(v,r,'ngay');tuySo(v,r,'xong',0,20);tuySo(v,r,'tong',0,1e7);return r;},
+    'day-tro-83-hem':v=>{const r={};tuyNgay(v,r,'mo');tuyNgay(v,r,'quan');return r;},
+    'day-tro-83-xem':v=>{const r={};for(const k of Object.keys(v)){if(!['vuon','ca','phoi','hem','chung'].includes(k))sai();co1(v,r,k);}return r;},
+    'day-tro-84':v=>{
+      const r={};tuyNgay(v,r,'ngayDau');tuyNgay(v,r,'nhac');co1(v,r,'gioi');co1(v,r,'nhacGioi');tuySo(v,r,'gianSo',0,1e9);
+      if(v.mo2!=null){if(typeof v.mo2!=='boolean')sai();r.mo2=v.mo2;}
+      // Lượt trong ngày đi theo: đổi trình duyệt không được thêm 3 lượt.
+      if(v.luot!=null){if(!vat(v.luot))sai();const l={};tuyNgay(v.luot,l,'ngay');tuySo(v.luot,l,'dung',0,10);r.luot=l;}
+      if(v.xe!=null){if(!vat(v.xe))sai();const x={};tuySo(v.xe,x,'cap',0,50);if(v.xe.ngayXong!=null&&v.xe.ngayXong!==''&&!ngayHL(v.xe.ngayXong))sai();if(v.xe.ngayXong)x.ngayXong=v.xe.ngayXong;r.xe=x;}
+      return r;
+    }
+  };
+  function locCozy(c){
+    if(!vat(c))return null;
+    const r={};
+    for(const k of COZY){if(!Object.hasOwn(c,k)||!vat(c[k]))continue;try{r[k]=LOC_COZY[k](c[k]);}catch{}}
+    return Object.keys(r).length&&JSON.stringify(r).length<=COZY_MAX?r:null;
+  }
+  function docCozy(){
+    const c={};
+    for(const k of COZY){try{const v=JSON.parse(localStorage.getItem(k));if(vat(v))c[k]=v;}catch{}}
+    return locCozy(c);
+  }
+  // Máy nhận đã dùng lượt có tiền hôm nay: giữ mức đã dùng cao hơn (ngày sau thắng, cùng ngày lấy số lớn).
+  const gopLuot=(den,cu,kNgay,kSo)=>{
+    if(!vat(cu)||!ngayHL(cu[kNgay]))return;
+    if(!ngayHL(den[kNgay])||cu[kNgay]>den[kNgay]){den[kNgay]=cu[kNgay];den[kSo]=Number.isInteger(cu[kSo])?cu[kSo]:0;}
+    else if(cu[kNgay]===den[kNgay]&&Number.isInteger(cu[kSo])&&cu[kSo]>(den[kSo]||0))den[kSo]=cu[kSo];
+  };
+  function ghiCozy(cz){
+    if(!vat(cz))return false;
+    const truoc=COZY.map(k=>{try{return [k,localStorage.getItem(k)];}catch{return [k,null];}});
+    try{
+      const cu=Object.fromEntries(truoc.map(([k,v])=>{try{return [k,JSON.parse(v)];}catch{return [k,null];}}));
+      for(const k of COZY){
+        if(!Object.hasOwn(cz,k))continue;
+        const v=structuredClone(cz[k]);
+        if(k==='day-tro-84'){v.luot??={};gopLuot(v.luot,cu[k]?.luot,'ngay','dung');if(!Object.keys(v.luot).length)delete v.luot;}
+        if(k==='day-tro-83-phoi')gopLuot(v,cu[k],'ngay','xong');
+        if(k==='day-tro-83-rau'&&Array.isArray(cu[k]?.chau))v.chau.forEach((c,i)=>gopLuot(c,cu[k].chau[i],'tienNgay','tienLan'));
+        localStorage.setItem(k,JSON.stringify(v));
+      }
+      return true;
+    }catch{for(const [k,v] of truoc){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v);}catch{}}return false;}
+  }
+  function goiVan(v,phu,ab=null,cozy=null){
     const van=loc(Object.fromEntries(TRUONG.filter(k=>Object.hasOwn(v,k)).map(k=>[k,v[k]])));
     const g={v:1,van,phu:Object.fromEntries(PHU.map(k=>{
       const v=phu[k]??null;
       return [k,v!==null&&![PHU[0],PHU[3]].includes(k)?JSON.stringify(loc(JSON.parse(v))):v];
     }))};
     if(ab&&abHopLe(ab))g.ab={mn:ab.mn,luot:ab.luot?{moc:ab.luot.moc??0,daDung:ab.luot.daDung??0}:null};
+    const cz=cozy&&locCozy(cozy);if(cz)g.cozy=cz;
     return g;
   }
   function hopLe(g){
@@ -116,21 +192,25 @@
       try{while(true){const {value,done}=await doc.read();if(done)break;so+=value.length;if(so>262144){await doc.cancel();return null;}ds.push(value);}}finally{doc.releaseLock();}
       const g=JSON.parse(await new Blob(ds).text());
       if(!hopLe(g))return null;
-      const sach=goiVan(g.van,g.phu,g.ab);return hopLe(sach)?sach:null;
+      const sach=goiVan(g.van,g.phu,g.ab,g.cozy);return hopLe(sach)?sach:null;
     }catch{return null;}
   }
-  function goiHienTai(){
+  function goiHienTai(coCozy=true){
     if(typeof st==='undefined'||!st?.phong)throw Error('Chưa có ván');
     // Cùng dạng bản lưu của luu(), không gửi bất kỳ kho quyền mua nào.
     const v={...(!daVaoGame&&docLuu()||st),suCo:null,dem:false,chon:null};
     const phu=Object.fromEntries(PHU.map(k=>[k,localStorage.getItem(k)]));
-    const goi=goiVan(v,phu,docAb());if(!hopLe(goi))throw Error('Ván chưa sẵn sàng');
+    const goi=goiVan(v,phu,docAb(),coCozy?docCozy():null);if(!hopLe(goi))throw Error('Ván chưa sẵn sàng');
     return goi;
   }
   // 16/11: mã dán vào app CH Play (Cài đặt → Nhận ván từ web). Cùng gói như link, thêm tiền tố để app nhận ra.
-  async function taoMa(){return 'DTV1.'+await nen(goiHienTai());}
+  // App chưa có Hoạt động/Trò vui nên mã app không mang `cozy`.
+  async function taoMa(){return 'DTV1.'+await nen(goiHienTai(false));}
   async function taoLink(){
-    const link=GOC+'#van='+await nen(goiHienTai());
+    const goi=goiHienTai();
+    let link=GOC+'#van='+await nen(goi);
+    // Ván chính ưu tiên: thêm Hoạt động/Trò vui làm link quá dài thì bỏ phần đó.
+    if(link.length>8000&&goi.cozy){delete goi.cozy;link=GOC+'#van='+await nen(goi);}
     if(link.length>8000)throw Error('Dãy trọ này dài quá để mang bằng link. Ván vẫn được giữ ở đây.');
     return link;
   }
@@ -226,11 +306,13 @@
         localStorage.setItem(KHOA,JSON.stringify(g.van));
       }catch(e){for(const [k,v] of truoc){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v);}catch{}}throw e;}
       if(nhanAb)try{window.DayTroWeb?.datNhomMoiNgay?.(g.ab.mn);}catch{}
+      // Hoạt động/Trò vui ghi sau ván chính: lỗi ghi thì giữ nguyên các khoá cozy cũ, ván vẫn vào.
+      if(g.cozy)ghiCozy(g.cozy);
       document.getElementById('moDau').classList.remove('hien');choiTiep(g.van);
       loa('Đã mang dãy trọ sang đây');doWeb('web_mang_van_nhan',{hop_le:1,ket_qua:'nap'});
     }catch{doWeb('web_mang_van_nhan',{hop_le:0,ket_qua:'loi'});}
     finally{dangNhan=false;}
   }
   if(document.readyState==='complete')void nhan();else window.addEventListener('load',()=>void nhan(),{once:true});
-  window.MangVanWeb={taoLink,taoMa,docLink,nen,goiVan,hopLe,intent,ganNut,huongDan,moi,app,trongApp,kiemChuaMo,lamMoiLink,api,linkSan:()=>linkSan};
+  window.MangVanWeb={taoLink,taoMa,docLink,nen,goiVan,hopLe,locCozy,docCozy,ghiCozy,COZY,intent,ganNut,huongDan,moi,app,trongApp,kiemChuaMo,lamMoiLink,api,linkSan:()=>linkSan};
 })();
