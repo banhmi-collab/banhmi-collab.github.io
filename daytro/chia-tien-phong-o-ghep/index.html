@@ -10,11 +10,11 @@
 <meta name="theme-color" content="#E4EEE6">
 <link rel="preload" href="../font/Mali-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:Mali;src:url('../font/Mali-SemiBold.woff2') format('woff2');font-display:swap}*{box-sizing:border-box}body{margin:0;color:#342f29;background:#E4EEE6;font:17px/1.7 system-ui,sans-serif}main{max-width:820px;margin:auto;padding:24px}h1,h2{font-family:Mali,cursive;line-height:1.25}h1{font-size:clamp(30px,5vw,46px);margin:12px 0 18px}h2{font-size:27px;margin:38px 0 14px}.nhan{font-size:13px;letter-spacing:.08em;font-weight:700}a{color:#314b38}a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8a382c;outline-offset:3px}
+@font-face{font-family:Mali;src:url('../font/Mali-SemiBold.woff2') format('woff2');font-display:swap}*{box-sizing:border-box}body{margin:0;color:#342f29;background:#E4EEE6;font:17px/1.7 system-ui,sans-serif}main{max-width:720px;margin:auto;padding:24px}h1,h2{font-family:Mali,cursive;line-height:1.25}h1{font-size:clamp(30px,5vw,46px);margin:12px 0 18px}h2{font-size:27px;margin:38px 0 14px}.nhan{font-size:13px;letter-spacing:.08em;font-weight:700}a{color:#314b38}a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8a382c;outline-offset:3px}
 table{border-collapse:collapse;width:100%;background:#fff9ed;font-size:16px}th,td{border:1px solid #9aaa9d;padding:8px 10px;text-align:left}th{background:#d6e3d8}td.so{text-align:right;white-space:nowrap}
 .may{background:#fff9ed;border:3px solid #344e3d;border-radius:16px;padding:18px 20px;margin:18px 0}.may label{display:block;font-weight:700;margin-top:10px}.may input,.may select{font:inherit;width:100%;max-width:320px;min-height:44px;padding:6px 10px;border:2px solid #56614e;border-radius:8px;background:#fff}.may .chon{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;margin-top:14px}.may .chon input{width:24px;min-height:24px;height:24px;flex:none}
 .ngay{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:4px 12px}.ngay label{font-weight:600;font-size:15px}.ngay input{max-width:none}
-.kq{margin-top:16px}.kq table{font-size:16px}.kq .tong{font-weight:750}
+.kq{margin-top:16px}.kqTo{font:700 24px/1.35 Mali,cursive;color:#344e3d;margin:0 0 8px}.kq td.tra{background:#e8f0e9}.kq tr.tong td{white-space:nowrap}.doc{display:block;font-size:14px;color:#5a5348;min-height:1.2em}.chep{font:inherit;font-weight:700;background:#fff;border:2px solid #56614e;border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer;margin-top:10px}.kq table{font-size:16px}.kq .tong{font-weight:750}
 .choi{display:inline-block;background:#344e3d;color:#fff;text-decoration:none;font-weight:750;padding:14px 26px;border-radius:12px;box-shadow:4px 4px 0 #b9cbbb;margin:12px 0;font-size:19px}.hop{background:#f3e3c6;border-radius:14px;padding:16px 20px;margin:28px 0}
 details{padding:14px 0;border-bottom:1px solid #9aaa9d}summary{font-weight:700;cursor:pointer;min-height:44px}.phu{font-size:14px}footer{margin-top:40px;padding:24px 0;border-top:2px solid #9aaa9d;font-size:14px}.lien{display:flex;flex-wrap:wrap;gap:10px 18px}
 @media(max-width:650px){main{padding:18px}h2{font-size:23px}table,.kq table{font-size:14px}th,td{padding:6px}.may{padding:14px}}
@@ -25,24 +25,26 @@ details{padding:14px 0;border-bottom:1px solid #9aaa9d}summary{font-weight:700;c
 <body>
 <main>
 <span class="nhan">KINH NGHIỆM THUÊ TRỌ · CẬP NHẬT 12/2026</span>
-<p class="phu" style="margin:4px 0 0">Người viết: Thảo · <a href="/daytro/gioi-thieu/">Warm Jar Games</a>, nhóm làm game làm chủ trọ <i>Dãy Trọ Của Tôi</i>.</p>
+<p class="phu" style="margin:4px 0 0">Người viết: <a href="/daytro/gioi-thieu/">Warm Jar Games</a>, nhóm làm game làm chủ trọ <i>Dãy Trọ Của Tôi</i>.</p>
 <h1>Chia tiền phòng ở ghép: tiền phòng, điện, nước, wifi</h1>
 <p>Ở ghép rẻ hơn ở một mình, nhưng cuối tháng chia tiền dễ lệch: người về quê nửa tháng, người làm ca đêm ít ở phòng. Nhập các khoản vào máy tính dưới đây là biết ngay mỗi người trả bao nhiêu, chia đều hoặc chia theo số ngày ở.</p>
 
 <section class="may" aria-labelledby="mayTinh">
 <h2 id="mayTinh" style="margin-top:0">Máy tính chia tiền phòng ở ghép</h2>
 <label for="phong">Tiền phòng mỗi tháng (đồng)</label>
-<input id="phong" type="number" inputmode="numeric" min="0" step="1000" value="3000000">
+<input id="phong" type="number" inputmode="numeric" min="0" step="1000" value="3000000"><small class="doc" id="doc_phong"></small>
 <label for="dien">Tiền điện tháng này (đồng)</label>
-<input id="dien" type="number" inputmode="numeric" min="0" step="1000" value="450000">
+<input id="dien" type="number" inputmode="numeric" min="0" step="1000" value="450000"><small class="doc" id="doc_dien"></small>
 <label for="nuoc">Tiền nước (đồng)</label>
-<input id="nuoc" type="number" inputmode="numeric" min="0" step="1000" value="120000">
+<input id="nuoc" type="number" inputmode="numeric" min="0" step="1000" value="120000"><small class="doc" id="doc_nuoc"></small>
 <label for="wifi">Wifi (đồng)</label>
-<input id="wifi" type="number" inputmode="numeric" min="0" step="1000" value="150000">
+<input id="wifi" type="number" inputmode="numeric" min="0" step="1000" value="150000"><small class="doc" id="doc_wifi"></small>
 <label for="khac">Khoản chung khác: rác, vệ sinh… (đồng)</label>
-<input id="khac" type="number" inputmode="numeric" min="0" step="1000" value="0">
+<input id="khac" type="number" inputmode="numeric" min="0" step="1000" value="0"><small class="doc" id="doc_khac"></small>
 <label for="nguoi">Số người ở ghép</label>
 <input id="nguoi" type="number" inputmode="numeric" min="1" max="10" step="1" value="3">
+<div class="kq" id="kq" role="status" aria-live="polite"></div>
+<button class="chep" id="chep" type="button">Sao chép kết quả gửi nhóm phòng</button>
 <label class="chon"><input id="theoNgay" type="checkbox"> Có người ở ít ngày hơn: chia theo số ngày ở</label>
 <div id="hopNgay" hidden>
 <label for="cach">Khoản nào chia theo số ngày ở?</label>
@@ -52,7 +54,6 @@ details{padding:14px 0;border-bottom:1px solid #9aaa9d}summary{font-weight:700;c
 <p class="phu" style="margin:10px 0 2px">Số ngày mỗi người ở trong tháng:</p>
 <div class="ngay" id="dsNgay"></div>
 </div>
-<div class="kq" id="kq" role="status" aria-live="polite"></div>
 <p class="phu">Số làm tròn tới đồng. Nếu muốn gọn, cả phòng có thể làm tròn lên nghìn và để phần dư vào quỹ chung. Chưa biết tiền điện đúng là bao nhiêu? Xem <a href="/daytro/cach-tinh-tien-dien-phong-tro/">cách tính tiền điện phòng trọ</a>.</p>
 </section>
 
@@ -104,7 +105,7 @@ details{padding:14px 0;border-bottom:1px solid #9aaa9d}summary{font-weight:700;c
 (()=>{
   const $=id=>document.getElementById(id),so=n=>Math.round(n).toLocaleString('vi-VN');
   const tien=id=>Math.max(0,+$(id).value||0);
-  const ngayCu=[];   // giữ số ngày đã nhập khi đổi số người
+  const ngayCu=[];let chepChu='';   // giữ số ngày đã nhập khi đổi số người
   function veNgay(){
     const n=Math.min(10,Math.max(1,Math.floor(+$('nguoi').value||1))),thang=Math.min(31,Math.max(28,Math.floor(+$('soNgay').value||30)));
     const ds=$('dsNgay');[...ds.querySelectorAll('input')].forEach((o,i)=>{ngayCu[i]=o.value;});
@@ -119,15 +120,21 @@ details{padding:14px 0;border-bottom:1px solid #9aaa9d}summary{font-weight:700;c
     const dienNuoc=tien('dien')+tien('nuoc'),chung=tien('phong')+tien('wifi')+tien('khac');
     let ngay=[...Array(n)].map((_,i)=>theoNgay?Math.min(thang,Math.max(0,Math.floor(+($('ngay'+i)?.value)||0))):thang);
     let tong=ngay.reduce((a,b)=>a+b,0);if(!tong){ngay=ngay.map(()=>1);tong=n;}
-    const ra=ngay.map(d=>{const phan=d/tong;const a=theoNgay&&tatCa?chung*phan:chung/n,b=theoNgay?dienNuoc*phan:dienNuoc/n;return {d,a,b,c:a+b};});
-    const hang=ra.map((r,i)=>'<tr><td>Người '+(i+1)+(theoNgay?' ('+r.d+' ngày)':'')+'</td><td class="so">'+so(r.a)+'</td><td class="so">'+so(r.b)+'</td><td class="so"><b>'+so(r.c)+'</b></td></tr>').join('');
-    $('kq').innerHTML='<table><thead><tr><th>Người</th><th>Phòng, wifi, khác</th><th>Điện, nước</th><th>Phải trả</th></tr></thead><tbody>'+hang
+    const ra=ngay.map(d=>{const phan=d/tong;const a=theoNgay&&tatCa?chung*phan:chung/n,b=theoNgay?dienNuoc*phan:dienNuoc/n;return {d,a:Math.round(a),b:Math.round(b)};});
+    ['a','b'].forEach(k=>{const goc=k==='a'?chung:dienNuoc,du=goc-ra.reduce((x,r)=>x+r[k],0);ra[0][k]+=du;});ra.forEach(r=>r.c=r.a+r.b);
+    ['phong','dien','nuoc','wifi','khac'].forEach(id=>{$('doc_'+id).textContent=tien(id)?'= '+so(tien(id))+' đồng':'';});
+    const nhom=[];ra.forEach((r,i)=>{const g=nhom.find(x=>x.c===r.c);g?g.ai.push(i+1):nhom.push({c:r.c,ai:[i+1]});});
+    const tomTat=nhom.length===1?'Mỗi người: '+so(nhom[0].c)+' đ':nhom.map(g=>'Người '+(g.ai.length>2?g.ai[0]+'–'+g.ai[g.ai.length-1]:g.ai.join(', '))+': '+so(g.c)+' đ').join(' · ');
+    chepChu='Chia tiền phòng tháng này (tổng '+so(chung+dienNuoc)+' đ):\n'+ra.map((r,i)=>'Người '+(i+1)+(theoNgay?' ('+r.d+' ngày)':'')+': '+so(r.c)+' đ').join('\n');
+    const hang=ra.map((r,i)=>'<tr><td>Người '+(i+1)+(theoNgay?' ('+r.d+' ngày)':'')+'</td><td class="so">'+so(r.a)+'</td><td class="so">'+so(r.b)+'</td><td class="so tra"><b>'+so(r.c)+'</b></td></tr>').join('');
+    $('kq').innerHTML='<p class="kqTo">'+tomTat+'</p><table><thead><tr><th>Người</th><th>Phòng, wifi, khác</th><th>Điện, nước</th><th>Phải trả</th></tr></thead><tbody>'+hang
       +'<tr class="tong"><td>Cả phòng</td><td class="so">'+so(chung)+'</td><td class="so">'+so(dienNuoc)+'</td><td class="so">'+so(chung+dienNuoc)+'</td></tr></tbody></table>';
   }
   $('theoNgay').addEventListener('change',()=>{$('hopNgay').hidden=!$('theoNgay').checked;tinh();});
   $('nguoi').addEventListener('input',()=>{veNgay();tinh();});
   $('soNgay').addEventListener('input',()=>{veNgay();tinh();});
   ['phong','dien','nuoc','wifi','khac','cach'].forEach(id=>$(id).addEventListener('input',tinh));
+  $('chep').addEventListener('click',async()=>{const b=$('chep');try{await navigator.clipboard.writeText(chepChu);b.textContent='Đã chép! Dán vào nhóm chat của phòng';}catch(e){b.textContent='Không chép được, hãy chụp màn hình';}setTimeout(()=>b.textContent='Sao chép kết quả gửi nhóm phòng',2500);});
   veNgay();tinh();
 })();
 </script>
