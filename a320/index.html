@@ -119,7 +119,7 @@ const TU={
   banhChinh:'Bánh chính ',banhMui:'Bánh mũi ',trai:'trái',phai:'phải',ngoai:' ngoài',trong:' trong',
   apSuat:'🧭 {0}: {1} psi (chuẩn {2}) · {3}%',conLai:'{0} chỉ còn {1} psi, thiếu {2}% so với chuẩn.',
   phatHien:'Phát hiện: ',hongHoc:'Hỏng hóc: ',ghiSoChon:'Ghi vào sổ kỹ thuật và chọn cách xử lý. Kết quả đúng sai sẽ có khi kiểm toán cuối ca.',daXuLy:'🧰 Đã xử lý: ',daGhiSo:'📝 Đã ghi sổ: ',
-  caMoiTieuDe:'🔦 Ca trực mới',chonMuc:'Chọn mức độ',soLoi:'{0}–{1} lỗi',moTaDe:' · ban ngày · có gợi ý vòng sáng',moTaKho:' · hay gặp ca đêm · ít thời gian',moTaThuong:' · như ca thật',
+  caMoiTieuDe:'🔦 Ca trực mới',chiDeHoc:'⚠️ Chỉ để học, không thay AMM/MEL và tài liệu của hãng.',chiDeHoc2:'⚠️ Chỉ để học, không thay AMM/MEL và tài liệu của hãng. Nội dung chưa được kỹ sư có bằng soát hết; thấy chỗ sai hãy bấm Góp ý bên dưới.',chonMuc:'Chọn mức độ',soLoi:'{0}–{1} lỗi',moTaDe:' · ban ngày · có gợi ý vòng sáng',moTaKho:' · hay gặp ca đêm · ít thời gian',moTaThuong:' · như ca thật',
   caDem:'🌙 Ca đêm',caSang:'🔦 Ca sáng',dongCua:'Kiểm tra trước chuyến bay đầu ngày (daily check), đóng cửa lúc <b>06:35</b>',troiToi:' · trời tối, đèn pin đi theo bạn',
   huongDanCa:'<p>Đi vòng theo phiếu. Phải <b>đứng gần</b> mới kiểm được, chốt dưới bụng phải <b>cúi xuống</b>. Thấy hỏng hóc thì chạm vào, chọn cách xử lý. Không ai báo trước có mấy lỗi.</p>',
   thoatCa:'Thoát ca',phieuDong:'🕐 <b>{0}</b> · còn <b style="color:{1}">{2} phút</b> tới giờ đóng cửa · đã ghi sổ <b>{3}</b>',conBenPhai:'(còn bên phải)',conBenTrai:'(còn bên trái)',
@@ -168,7 +168,7 @@ const TU={
   banhChinh:'Main wheel ',banhMui:'Nose wheel ',trai:'left',phai:'right',ngoai:' outer',trong:' inner',
   apSuat:'🧭 {0}: {1} psi (nominal {2}) · {3}%',conLai:'{0} is only {1} psi, {2}% below nominal.',
   phatHien:'Found: ',hongHoc:'Defect: ',ghiSoChon:'Record it in the technical log and choose an action. You will see whether it was right at the end-of-shift audit.',daXuLy:'🧰 Fixed: ',daGhiSo:'📝 Logged: ',
-  caMoiTieuDe:'🔦 New shift',chonMuc:'Choose difficulty',soLoi:'{0}–{1} defects',moTaDe:' · daytime · highlight hints',moTaKho:' · often at night · less time',moTaThuong:' · like a real shift',
+  caMoiTieuDe:'🔦 New shift',chiDeHoc:'⚠️ For learning only. It does not replace the AMM/MEL or airline documents.',chiDeHoc2:'⚠️ For learning only. It does not replace the AMM/MEL or airline documents. The content has not been fully reviewed by a licensed engineer; if you spot a mistake, tap Feedback below.',chonMuc:'Choose difficulty',soLoi:'{0}–{1} defects',moTaDe:' · daytime · highlight hints',moTaKho:' · often at night · less time',moTaThuong:' · like a real shift',
   caDem:'🌙 Night shift',caSang:'🔦 Morning shift',dongCua:'First flight of the day (daily check), doors close at <b>06:35</b>',troiToi:' · dark, your torch follows you',
   huongDanCa:'<p>Walk around following the checklist. You must <b>stand close</b> to check, and <b>crouch</b> to see the latches underneath. Tap any defect you find and choose an action. Nobody tells you how many there are.</p>',
   thoatCa:'Exit shift',phieuDong:'🕐 <b>{0}</b> · <b style="color:{1}">{2} min</b> to door closing · logged <b>{3}</b>',conBenPhai:'(right side to do)',conBenTrai:'(left side to do)',
@@ -1437,7 +1437,7 @@ function tron(a,rnd=Math.random){a=a.slice();for(let i=a.length-1;i>0;i--){const
 const DO_KHO={de:{ten:'Dễ',n:[3,4],dem:0,toc:5,goiY:1},thuong:{ten:'Thường',n:[4,6],dem:.35,toc:7},kho:{ten:'Khó',n:[6,8],dem:.6,toc:10},nhanh:{ten:'⚡ 3 phút',n:[5,7],dem:0,toc:12,nhanh:1}};
 if(NN==='en')for(const k in DO_KHO)if(EN_ND.kho[k])DO_KHO[k].ten=EN_ND.kho[k];
 function chonDoKho(){dongThe();const h=ngayVN(),daXong=docChuoi().ngay===h,cn=chuoiHienTai();
- theEl.innerHTML='<h2>'+TX('caMoiTieuDe')+'</h2><div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">'+
+ theEl.innerHTML='<h2>'+TX('caMoiTieuDe')+'</h2>'+'<p style="font-size:12px;line-height:1.45;margin:8px 0 0;padding:6px 8px;border:1px solid var(--vang);border-radius:8px;color:var(--chu);text-align:left">'+TX('chiDeHoc')+'</p>'+'<div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">'+
  '<button data-nhanh="1" style="background:#3A1414;color:#EAF2FB;border:2px solid var(--do);border-radius:12px;padding:12px 10px;font:inherit;font-weight:800;font-size:16px;text-align:left;cursor:pointer"><b style="color:#FF8F84">'+TX('nhanhTen')+'</b><br><span style="font-weight:600;font-size:13px;color:var(--phu)">'+TX('nhanhMoTa')+(kyLucNhanh()?' · '+TX('kyLuc',kyLucNhanh()):'')+'</span></button>'+
  '<button data-ngay="1" style="background:#2A2410;color:#EAF2FB;border:2px solid var(--vang);border-radius:12px;padding:12px 10px;font:inherit;font-weight:800;font-size:15px;text-align:left;cursor:pointer"><b style="color:var(--vang)">'+TX('caHomNay',ngayNgan(h))+'</b>'+(daXong?' ✓':'')+'<br><span style="font-weight:600;font-size:13px;color:var(--phu)">'+TX('caHomNayMoTa')+' · '+(cn?TX('chuoi',cn):TX('chuaChuoi'))+'</span></button>'+
  '</div><p class="en" style="margin:10px 0 0">'+TX('luyenTuDo')+'</p><div style="display:flex;flex-direction:column;gap:8px;margin-top:6px">'+
@@ -1484,7 +1484,7 @@ function kySo(){const thieu=PHIEU.filter(ph=>!xong(ph));
   (thieu.length?'<div style="text-align:left">'+TX('khaiMan')+'</div>':'')+
   '<p style="text-align:left;font-size:13px">'+TX('theoThuTu',ca.dungThu,PHIEU.length)+'</p>'+
   (ca.ngay?(!nguy.length&&(diem>=50||PHIEU.length-thieu.length>=10)?(c=>'<p style="font-size:15px">🔥 '+TX('chuoiKq',c.n,c.best)+'</p>')(ghiChuoi(ca.ngay)):'<p style="font-size:13px;color:var(--phu)">'+TX('chuoiChua')+'</p>'):'')+
-  '<p style="font-size:12px;color:var(--phu)">'+TX('ghiChuATA')+'</p>'+nutGopY(TX('ketQuaCa')+' · '+ca.loi.map(l=>l.ten).join('; '));
+  '<p style="font-size:12px;color:var(--phu)">'+TX('ghiChuATA')+'</p>'+'<p style="font-size:12px;line-height:1.45;margin:8px 0 0;padding:6px 8px;border:1px solid var(--vang);border-radius:8px;color:var(--chu);text-align:left">'+TX('chiDeHoc2')+'</p>'+nutGopY(TX('ketQuaCa')+' · '+ca.loi.map(l=>l.ten).join('; '));
  sot.forEach(l=>{if(!l.diem().length)return;let v=DAU_LOI.get(l);if(!v){v=vongMoi(texDau);DAU_LOI.set(l,v);}v.position.copy(l.diem()[0]).add(V(0,.25,0));v.visible=true;});
  document.getElementById('ket-nut').textContent=TX('caMoi');document.getElementById('ket-dong').textContent=TX('xemLai');ket.dataset.buoc='xong';ket.style.display='flex';ca.xong=1;guiXong('ky',diem,thay.length,sot.length);nutKy.hidden=true;nutDo.hidden=true;dungCu=null;capCa();}
 const VUNG_PH={do:'cc',vong:'toan'};
