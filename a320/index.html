@@ -85,7 +85,9 @@ const r=new THREE.WebGLRenderer({antialias:true});
 r.setSize(W,H);r.setPixelRatio(Math.min(matchMedia('(pointer:coarse)').matches?1.5:2,devicePixelRatio));r.outputColorSpace=THREE.SRGBColorSpace;document.body.prepend(r.domElement);
 
 // ================= CẤU HÌNH GÓP Ý =================
-const GOP_Y_EMAIL='warmjar.games@gmail.com';   // để trống '' thì chỉ hiện nút "Chép nội dung"
+const GOP_Y_EMAIL='warmjar.games@gmail.com';
+// góp ý tự lưu vào Google Form "Góp ý Máy bay ảo A320" (tài khoản Warm Jar), 1 ô Nội dung = entry.632133136
+const GOP_Y_FORM='https://docs.google.com/forms/d/e/1FAIpQLSfDmTqeWoCrU2UisCwN5wkhiZJd95lHI7Tt-SC6_R-pROYvKg/formResponse',GOP_Y_O='entry.632133136';   // để trống '' thì chỉ hiện nút "Chép nội dung"
 // ================= NGÔN NGỮ (VI / EN) =================
 // Thứ tự ưu tiên: ?lang=en|vi → lựa chọn đã lưu (localStorage) → tiếng Việt
 const NN=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='vi')return q;try{const s=localStorage.getItem('mba-lang');if(s==='en'||s==='vi')return s;}catch(e){}return 'vi';})();
@@ -137,7 +139,7 @@ const TU={
   nhe:'⚡ Nhẹ',nheTitle:'Chế độ nhẹ cho máy yếu',nheBao:'⚡ Chế độ nhẹ: tắt bóng đổ để chạy mượt hơn',
   langNut:'EN',langTitle:'Switch to English',
   gopY:'💬 Góp ý / Báo sai',gopYTieuDe:'💬 Góp ý / Báo sai',loai:'Loại',loaiSai:'Sai kiến thức',loaiGame:'Lỗi game',loaiYTuong:'Ý tưởng',dangXem:'Đang xem',noiDung:'Nội dung',
-  oChu:'Chỗ nào chưa đúng, hoặc bạn muốn thêm gì?',chep:'📋 Chép nội dung',guiMail:'✉️ Gửi qua email',daChep:'📋 Đã chép nội dung',chepLoi:'Không chép được, hãy bôi đen và chép tay',
+  oChu:'Chỗ nào chưa đúng, hoặc bạn muốn thêm gì?',chep:'📋 Chép nội dung',guiMail:'📨 Gửi góp ý',daGui:'✓ Đã gửi góp ý. Cảm ơn bạn!',guiLoi:'Chưa gửi được (mất mạng?). Bấm Chép nội dung để gửi sau.',daChep:'📋 Đã chép nội dung',chepLoi:'Không chép được, hãy bôi đen và chép tay',
   tieuDeMail:'[A320] Góp ý: {0}',khongThuThap:'Game chỉ gửi những gì bạn viết ở đây, không thu thập gì khác.',ketQuaCa:'Kết quả ca trực',chuaViet:'Hãy viết vài chữ trước đã'
  },
  en:{
@@ -186,7 +188,7 @@ const TU={
   nhe:'⚡ Lite',nheTitle:'Lite mode for slower devices',nheBao:'⚡ Lite mode: shadows off for smoother play',
   langNut:'VI',langTitle:'Chuyển sang tiếng Việt',
   gopY:'💬 Feedback / Report error',gopYTieuDe:'💬 Feedback / Report error',loai:'Type',loaiSai:'Wrong information',loaiGame:'Game bug',loaiYTuong:'Idea',dangXem:'Viewing',noiDung:'Message',
-  oChu:'What is not right, or what would you like to add?',chep:'📋 Copy text',guiMail:'✉️ Send by email',daChep:'📋 Copied',chepLoi:'Could not copy, please select and copy by hand',
+  oChu:'What is not right, or what would you like to add?',chep:'📋 Copy text',guiMail:'📨 Send feedback',daGui:'✓ Feedback sent. Thank you!',guiLoi:'Could not send (offline?). Copy the text and send it later.',daChep:'📋 Copied',chepLoi:'Could not copy, please select and copy by hand',
   tieuDeMail:'[A320] Feedback: {0}',khongThuThap:'The game only sends what you write here and collects nothing else.',ketQuaCa:'Shift result',chuaViet:'Please write a few words first'
  }};
 function TX(k,...a){let s=TU[NN][k]??TU.vi[k]??k;if(typeof s!=='string')return s;a.forEach((v,i)=>{s=s.split('{'+i+'}').join(v);});return s;}
@@ -313,7 +315,7 @@ const nutGopY=nc=>'<button class="gop-y" data-nc="'+String(nc).replace(/[&"<>]/g
 const GY=(()=>{const d=document.createElement('div');d.id='gop-y';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
  d.innerHTML='<div class="hop"><h2>'+TX('gopYTieuDe')+'</h2><p class="nho" id="gy-nc"></p><div class="loai" id="gy-loai"></div>'+
   '<textarea id="gy-chu" maxlength="2000" placeholder="'+TX('oChu')+'"></textarea><p class="nho" style="margin-top:6px">'+TX('khongThuThap')+'</p>'+
-  '<div class="nut"><button id="gy-chep">'+TX('chep')+'</button>'+(GOP_Y_EMAIL?'<button id="gy-mail">'+TX('guiMail')+'</button>':'')+'<button class="phu2" id="gy-dong">'+TX('dong')+'</button></div></div>';
+  '<div class="nut"><button id="gy-chep">'+TX('chep')+'</button>'+'<button id="gy-mail">'+TX('guiMail')+'</button>'+'<button class="phu2" id="gy-dong">'+TX('dong')+'</button></div></div>';
  document.body.appendChild(d);
  const LOAI=['loaiSai','loaiGame','loaiYTuong'];let loai='loaiSai',nc='';
  const vungLoai=d.querySelector('#gy-loai'),chu=d.querySelector('#gy-chu');
@@ -324,8 +326,9 @@ const GY=(()=>{const d=document.createElement('div');d.id='gop-y';d.setAttribute
  d.querySelector('#gy-chep').onclick=async()=>{if(!chu.value.trim()){baoNho(TX('chuaViet'),1);chu.focus();return;}const s=noiDung();
   try{await navigator.clipboard.writeText(s);baoNho(TX('daChep'));}catch(e){try{const t=document.createElement('textarea');t.value=s;document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();baoNho(ok?TX('daChep'):TX('chepLoi'),!ok);}catch(e2){baoNho(TX('chepLoi'),1);}}};
  const m=d.querySelector('#gy-mail');if(m)m.onclick=()=>{if(!chu.value.trim()){baoNho(TX('chuaViet'),1);chu.focus();return;}
-  location.href='mailto:'+GOP_Y_EMAIL+'?subject='+encodeURIComponent(TX('tieuDeMail',nc))+'&body='+encodeURIComponent(noiDung());};
- const dong=()=>{d.style.display='none';};d.querySelector('#gy-dong').onclick=dong;d.addEventListener('click',e=>{if(e.target===d)dong();});
+  m.disabled=true;const b=new URLSearchParams();b.append(GOP_Y_O,noiDung());
+  fetch(GOP_Y_FORM,{method:'POST',mode:'no-cors',body:b}).then(()=>{baoNho(TX('daGui'));chu.value='';dong();if(typeof guiSK==='function')guiSK('a320_gop_y_gui',{});}).catch(()=>baoNho(TX('guiLoi'),1)).finally(()=>{m.disabled=false;});};
+ function dong(){d.style.display='none';}d.querySelector('#gy-dong').onclick=dong;d.addEventListener('click',e=>{if(e.target===d)dong();});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&d.style.display==='flex')dong();});
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.gop-y');if(!b)return;e.preventDefault();
   if(typeof guiSK==='function')guiSK('a320_gop_y',{noi:b.closest('#ket')?'ket_qua':'menu'});
