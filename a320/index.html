@@ -55,7 +55,7 @@ table.so{border-collapse:collapse;width:100%;font-size:13px;text-align:left}tabl
 #nguon a{color:#CFE2F7;pointer-events:auto}
 .ph-gon{display:none;width:100%;box-sizing:border-box;background:#2A2410;color:var(--vang);border:2px solid var(--vang);border-radius:12px;padding:8px 10px;font:800 14px/1.3 "Be Vietnam Pro",system-ui;text-align:left;cursor:pointer;font-variant-numeric:tabular-nums;min-height:44px}
 .ph-gon span{float:right;color:var(--phu);font-weight:600}
-@media (max-width:899px){.ph-gon{display:block}#the:has(#phieu):not(.mo-phieu){max-height:none;padding:8px 10px;overflow:visible}#the:has(#phieu):not(.mo-phieu)>*:not(#phieu),#the:has(#phieu):not(.mo-phieu) #phieu>*:not(.ph-gon){display:none}#the:has(#phieu).mo-phieu{max-height:52%}body:has(#phieu) #nguon{display:none}}
+@media (max-width:899px){.ph-gon{display:block}body.co-phieu #the:not(.mo-phieu){max-height:none;padding:8px 10px;overflow:visible}body.co-phieu #the:not(.mo-phieu)>*:not(#phieu),body.co-phieu #the:not(.mo-phieu) #phieu>*:not(.ph-gon){display:none}body.co-phieu #the.mo-phieu{max-height:52%}body.co-phieu #nguon{display:none}}
 .vong-cham{position:fixed;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid var(--vang);border-radius:50%;pointer-events:none;z-index:7;animation:vc .6s ease-out forwards}
 @keyframes vc{from{transform:scale(.4);opacity:1}to{transform:scale(1.4);opacity:0}}
 body:not(.san-sang) #vung button,body:not(.san-sang) #nut-ca,body:not(.san-sang) #nut-goc{opacity:.45;pointer-events:none}
@@ -101,12 +101,12 @@ const TU={
   them:'☰ Thêm',caHomNay:'📅 Ca hôm nay {0}',caHomNayMoTa:'mọi người cùng gặp một ca',chuoi:'🔥 chuỗi {0} ngày',chuaChuoi:'🔥 bắt đầu chuỗi ngày',luyenTuDo:'Hoặc luyện tự do:',
   tiepTheo:'tiếp theo',thuTuGoiY:'Ngoài đời đi <b>một vòng liên tục</b> quanh máy bay, kiểm bộ phận nào khi đi ngang qua nó. Phiếu gom theo bộ phận cho dễ học; chiều đi và thứ tự chính thức theo tài liệu của hãng.',
   soTieuDe:'📒 Sổ kỹ thuật (tech log)',soMoTa:'A320 · ngày {0} · ghi lúc {1}. Ghi lại hỏng hóc đã tìm thấy và cách xử lý trước khi ký.',thGio:'Giờ',soTrong:'Không ghi hỏng hóc nào: bạn xác nhận máy bay không có lỗi.',
-  soThieu:'⚠️ Còn {0} mục trong phiếu chưa kiểm.',soCRS:'<p style="font-size:12px;color:var(--phu)">Ký CRS (Certificate of Release to Service) là xác nhận công việc bảo dưỡng đã làm đúng và máy bay sẵn sàng khai thác. Chỉ nhân viên ký xác nhận có chứng chỉ (B1/B2) mới được ký. Ký rồi là chịu trách nhiệm.</p>',
-  hauQua:'⚠️ Hậu quả của lỗi bị bỏ sót',hauQuaNguon:'Hậu quả lấy từ nội dung thẻ bộ phận đã soát nguồn, không phải sự cố bịa thêm.',theoThuTu:'Đi đúng thứ tự gợi ý: {0}/{1} mục (không tính điểm).',
+  soThieu:'⚠️ Còn {0} mục trong phiếu chưa kiểm.',soCRS:'<p style="font-size:12px;color:var(--phu)">Ký CRS (Certificate of Release to Service) là xác nhận công việc bảo dưỡng đã làm đúng và máy bay sẵn sàng khai thác. Chỉ nhân viên ký xác nhận được tổ chức bảo dưỡng uỷ quyền, có bằng và năng định loại phù hợp (B1/B2, hoặc A cho việc đơn giản) mới được ký. Ký rồi là chịu trách nhiệm.</p>',
+  hauQua:'⚠️ Hậu quả của lỗi bị bỏ sót hoặc cho bay sai',bayLoi:'tìm thấy nhưng chọn {0}: máy bay vẫn bay với lỗi này, trừ 20 điểm',hauQuaNguon:'Hậu quả lấy từ nội dung thẻ bộ phận đã soát nguồn, không phải sự cố bịa thêm.',theoThuTu:'Số mục bạn kiểm theo thứ tự gợi ý: {0}/{1} (chỉ để tham khảo, đi vòng liên tục là được).',
   chuoiKq:'Chuỗi {0} ngày · dài nhất {1} ngày. Mai quay lại có ca mới.',nheTuBat:'⚡ Máy có vẻ yếu nên đã tự bật chế độ nhẹ (tắt trong ☰ Thêm)',
   title:'Máy bay ảo A320',h1:'Máy bay ảo <b>A320</b>',huongDan:'Kéo để xoay · lăn chuột / chụm 2 ngón để phóng to · chạm vào bộ phận',
   gocBanDau:'↺ Góc ban đầu',goiY:'👆 Chọn một vùng bên dưới, rồi chạm vào bộ phận',caTruc:'🔦 Bắt đầu ca trực',dongHo:'🧭 Đồng hồ áp suất',kyCRS:'✍️ Ký CRS',
-  deSau:'Để sau',caMoi:'Ca mới',dong:'Đóng',taiMayBay:'✈️ Đang tải máy bay…',taiMayBayThat:'✈️ Đang tải máy bay thật (khoảng 2 MB)…',taiMayBayPct:'✈️ Đang tải máy bay… {0}%',
+  deSau:'Để sau',caMoi:'Ca mới',dong:'Đóng',taiMayBay:'✈️ Đang tải máy bay…',taiMayBayThat:'✈️ Đang tải máy bay thật (khoảng 2 MB)…',taiMayBayPct:'✈️ Đang tải máy bay… {0}%',dungMayBay:'✈️ Đang dựng máy bay…',taiLoi:'⚠️ Không tải được máy bay. Hãy tải lại trang hoặc dùng Chrome/Safari bản mới.',tiepTuc:'Tiếp tục',
   tuDien:'TỦ ĐIỆN 400V',anToan1:'AN TOÀN LÀ',anToan2:'TRÊN HẾT',quyTac:['Đeo kính, găng tay','Kiểm FOD trước ca','Rút chốt an toàn','Ký sổ trước khi bàn giao'],
   loiThoat:'LỐI THOÁT',hangar:'HANGAR 2 · BẢO DƯỠNG TÀU BAY',camLua:'CẤM LỬA',khuVuc:'Khu vực bảo dưỡng tàu bay',
   vaoXuong:'🏭 Vào nhà xưởng',xuongAnh:'📷 Xưởng ảnh thật',raSan:'✈️ Ra sân đỗ',ghiXuong:'Xưởng: vân bề mặt + ánh sáng từ Poly Haven (CC0)',ghiAnh:'Ảnh xưởng: Hangar Interior — Poly Haven (CC0)',dangMo:'⏳ Đang mở…',
@@ -131,7 +131,7 @@ const TU={
   phieuGon:'☐ {0}/{1} · tiếp: {2} · 🕐 {3}′',phieuXong:'☑ Phiếu xong {0}/{1} · 🕐 {2}′',moPhieu:'▾ phiếu',thuGon:'▴ thu gọn',caKetThuc:'✅ Ca đã kết thúc · đang xem lại máy bay',
   caGonHuong:'Đứng gần mới kiểm được · thấy hỏng hóc thì chạm vào · chạm thanh vàng phía dưới để xem phiếu',
   khongCoGi:'Chỗ này không có bộ phận cần kiểm · thử xoay hoặc lại gần hơn',ghiSoChon2:'Ghi vào sổ kỹ thuật và chọn cách xử lý.',xuDung:'✓ Đúng.',xuSai:'✗ Chưa đúng. Cách đúng:',
-  chuoiChua:'Chuỗi 🔥 chỉ tính khi đạt từ 50 điểm hoặc kiểm từ 10/13 mục. Ca hôm nay chơi lại được.',
+  chuoiChua:'Chuỗi 🔥 chỉ tính khi không để máy bay bay với lỗi nguy hiểm, và đạt từ 50 điểm hoặc kiểm từ 10/13 mục. Ca hôm nay chơi lại được.',
   fpTay:'🧤 Tay',fpDen:'🔦 Đèn pin',fpDo:'🧭 Đồng hồ',cui:'🧎 Cúi',dungLen:'🧍 Đứng lên',fpGoiCham:'Vòng tròn trái để đi · kéo màn hình để nhìn · chạm vào bộ phận',fpGoiPhim:'W A S D để đi · kéo chuột để nhìn · C để cúi · bấm vào bộ phận',
   fpBaoDo:'🧭 Đến gần bánh xe rồi chạm vào để đo áp suất',fpBaoDen:'🔦 Đèn pin bật: soi vào chỗ tối, gầm máy, cửa hút động cơ',xoayQuanh:'🎥 Xoay quanh',gocTho:'👁 Góc nhìn thợ',
   nhe:'⚡ Nhẹ',nheTitle:'Chế độ nhẹ cho máy yếu',nheBao:'⚡ Chế độ nhẹ: tắt bóng đổ để chạy mượt hơn',
@@ -150,12 +150,12 @@ const TU={
   them:'☰ More',caHomNay:'📅 Today\'s shift {0}',caHomNayMoTa:'everyone gets the same shift',chuoi:'🔥 {0}-day streak',chuaChuoi:'🔥 start a streak',luyenTuDo:'Or free practice:',
   tiepTheo:'next',thuTuGoiY:'In real life you walk <b>one continuous circle</b> around the aircraft and check each part as you pass it. This checklist is grouped by part for learning; the direction and official order follow the operator\'s documents.',
   soTieuDe:'📒 Technical log',soMoTa:'A320 · {0} · entered at {1}. Record the defects you found and the action taken before signing.',thGio:'Time',soTrong:'No defects entered: you are declaring the aircraft defect-free.',
-  soThieu:'⚠️ {0} checklist items not checked.',soCRS:'<p style="font-size:12px;color:var(--phu)">Signing the CRS (Certificate of Release to Service) certifies the maintenance was done correctly and the aircraft is ready for service. Only licensed certifying staff (B1/B2) may sign. Once signed, you are responsible.</p>',
-  hauQua:'⚠️ Consequences of the missed defects',hauQuaNguon:'Consequences are taken from the source-checked part cards, not invented incidents.',theoThuTu:'Followed the suggested order: {0}/{1} items (not scored).',
+  soThieu:'⚠️ {0} checklist items not checked.',soCRS:'<p style="font-size:12px;color:var(--phu)">Signing the CRS (Certificate of Release to Service) certifies the maintenance was done correctly and the aircraft is ready for service. Only certifying staff authorised by the maintenance organisation, holding the right licence and type rating (B1/B2, or A for simple tasks), may sign. Once signed, you are responsible.</p>',
+  hauQua:'⚠️ Consequences of missed or wrongly released defects',bayLoi:'found, but you chose {0}: the aircraft flew with this defect, −20 points',hauQuaNguon:'Consequences are taken from the source-checked part cards, not invented incidents.',theoThuTu:'Items checked in the suggested order: {0}/{1} (reference only; one continuous walk is fine).',
   chuoiKq:'{0}-day streak · best: {1}. Come back tomorrow for a new shift.',nheTuBat:'⚡ Your device looks slow, so Lite mode was turned on (turn off in ☰ More)',
   title:'Virtual A320',h1:'Virtual <b>A320</b>',huongDan:'Drag to rotate · scroll / pinch to zoom · tap a part',
   gocBanDau:'↺ Reset view',goiY:'👆 Pick an area below, then tap a part',caTruc:'🔦 Start shift',dongHo:'🧭 Pressure gauge',kyCRS:'✍️ Sign CRS',
-  deSau:'Later',caMoi:'New shift',dong:'Close',taiMayBay:'✈️ Loading aircraft…',taiMayBayThat:'✈️ Loading the real aircraft (about 2 MB)…',taiMayBayPct:'✈️ Loading aircraft… {0}%',
+  deSau:'Later',caMoi:'New shift',dong:'Close',taiMayBay:'✈️ Loading aircraft…',taiMayBayThat:'✈️ Loading the real aircraft (about 2 MB)…',taiMayBayPct:'✈️ Loading aircraft… {0}%',dungMayBay:'✈️ Building the aircraft…',taiLoi:'⚠️ Could not load the aircraft. Reload the page or use a recent Chrome/Safari.',tiepTuc:'Continue',
   tuDien:'400V PANEL',anToan1:'SAFETY',anToan2:'FIRST',quyTac:['Wear glasses & gloves','FOD check before shift','Remove safety pins','Sign the log at handover'],
   loiThoat:'EXIT',hangar:'HANGAR 2 · AIRCRAFT MAINTENANCE',camLua:'NO FIRE',khuVuc:'Aircraft maintenance area',
   vaoXuong:'🏭 Enter hangar',xuongAnh:'📷 Photo hangar',raSan:'✈️ Back to ramp',ghiXuong:'Hangar: textures + lighting from Poly Haven (CC0)',ghiAnh:'Hangar photo: Hangar Interior — Poly Haven (CC0)',dangMo:'⏳ Opening…',
@@ -180,7 +180,7 @@ const TU={
   phieuGon:'☐ {0}/{1} · next: {2} · 🕐 {3}′',phieuXong:'☑ Checklist done {0}/{1} · 🕐 {2}′',moPhieu:'▾ checklist',thuGon:'▴ collapse',caKetThuc:'✅ Shift ended · reviewing the aircraft',
   caGonHuong:'Stand close to check · tap any defect you see · tap the yellow bar below for the checklist',
   khongCoGi:'Nothing to check here · rotate or get closer',ghiSoChon2:'Record it in the technical log and choose an action.',xuDung:'✓ Correct.',xuSai:'✗ Not quite. Correct action:',
-  chuoiChua:'The 🔥 streak only counts with 50+ points or 10/13 items checked. You can replay today\'s shift.',
+  chuoiChua:'The 🔥 streak only counts if no dangerous defect was released, with 50+ points or 10/13 items checked. You can replay today\'s shift.',
   fpTay:'🧤 Hand',fpDen:'🔦 Torch',fpDo:'🧭 Gauge',cui:'🧎 Crouch',dungLen:'🧍 Stand up',fpGoiCham:'Left circle to walk · drag to look · tap a part',fpGoiPhim:'W A S D to walk · drag to look · C to crouch · click a part',
   fpBaoDo:'🧭 Go close to a wheel and tap it to measure pressure',fpBaoDen:'🔦 Torch on: light up dark spots, under the aircraft, engine inlets',xoayQuanh:'🎥 Orbit view',gocTho:'👁 Mechanic view',
   nhe:'⚡ Lite',nheTitle:'Lite mode for slower devices',nheBao:'⚡ Lite mode: shadows off for smoother play',
@@ -249,21 +249,21 @@ const EN_ND={
   nap:['Left engine fan cowl latch not closed','The cowl can come off on take-off, as on British Airways 762 in 2013.'],
   quat:['Left engine fan blade nicked','A nicked blade causes vibration and in bad cases blade failure. Measure the nick against the maintenance manual limits.'],
   lop:['Right main tyre worn down to the cords','Cords showing means the tyre must be changed before flight; it can burst on the take-off roll.'],
-  phanh:['Brake wear pin shorter than on the other wheels','The aircraft is only certified to stop in a rejected take-off with brakes within their wear limits. Beyond that there is no guarantee. Compare with the next wheel.'],
-  dau:['Hydraulic leak under the left main gear','A leak means losing pressure in one hydraulic system: brakes, gear and flight controls are affected.'],
+  phanh:['Brake wear pin retracted to the limit mark (main wheel)','The aircraft is only certified to stop in a rejected take-off with brakes within their wear limits. Beyond that there is no guarantee. Comparing with the next wheel helps you spot it; the limit mark decides.'],
+  dau:['Hydraulic leak under the left main gear','A heavy leak can drain one hydraulic system: brakes, gear and flight controls are affected. Seepage and leakage must be told apart using the AMM limits.'],
   den:['Left wingtip light lens broken','Navigation lights are required at night. Check the MEL; it may have to be replaced before flight.'],
   phong:['One static discharger missing (left wing)','Whether it may fly depends on the CDL, but it must be recorded in the log.'],
   apuchim:['Bird nest in the APU air intake','Running the APU with a blocked intake damages it and can cause a fire. Birds can nest very quickly when an aircraft is parked overnight.'],
   apudau:['Oil streak under the APU exhaust','Oil at the APU may mean an internal leak; it must be checked before the APU is run.'],
-  hangmo:['Cargo door not fully locked (handle sticking out)','A cargo door opening in flight means losing cabin pressure; the door can blow open.'],
+  hangmo:['Cargo door not fully locked (handle sticking out)','An unlocked door can blow open in flight, causing sudden loss of cabin pressure and structural damage.'],
   mop:['Dent in the skin near the cargo door','Dents from ground vehicles must be measured against the Structural Repair Manual (SRM). Ignored, they can crack the skin when pressurised.'],
   aplop:['One tyre more than 10% under-inflated','Only a pressure gauge will find it. An under-inflated tyre overheats on the take-off roll, as in Nationair 2120.']},
  cach:{boc1:'Remove the cover before the doors close.',boc2:'Remove the cover before the doors close.',boc3:'Remove the cover before the doors close.',bang:'Remove the tape and check no adhesive is left in the port.',
-  chotlai:'Remove the pin, stow it in its place, tell the flight crew.',cole:'Pick up the object and check nothing has gone into the engine inlet.',nap:'Close every latch, check it sits flush and record it in the technical log.',
+  chotlai:'Remove the pin, stow it in its place, tell the flight crew.',cole:'Pick up the object, check nothing has gone into the engine inlet, and report it for tool control (whose tool, is anything else missing).',nap:'Close every latch, check it sits flush and record it in the technical log.',
   quat:'The nick must be measured against the limits in the maintenance manual. Only within limits may the aircraft fly.',lop:'Cords showing means changing the tyre. No spare tyre, the aircraft stays on the ground.',
   phanh:'A wear pin at the limit means replacing the brake before flight.',dau:'Find the leak and compare it with the leakage limits in the manual before release.',
   den:'Replace the bulb or lens if available; if not, check the MEL: usually deferrable with conditions (for example day operations only).',
-  phong:'A missing static discharger can be deferred under the Configuration Deviation List (CDL) if within the allowed number, and must be recorded.',
+  phong:'Replace it if a spare is available; otherwise defer under the Configuration Deviation List (CDL) if within the allowed number, and record it.',
   apuchim:'Remove the nest and check the intake and duct with a torch for any debris.',apudau:'Check for leaks and APU oil consumption per the AMM before the APU is run.',
   hangmo:'Close and lock the door per procedure; check the handle is flush and the door warning in the cockpit is off.',mop:'Mark it, measure the depth and size of the dent per the Structural Repair Manual (SRM); beyond limits, no flight.',
   aplop:'More than 10% below service pressure: remove and replace the tyre (it may be damaged inside).'},
@@ -738,12 +738,12 @@ async function taiDuLieu(){
   const rd=r.body.getReader(),ds=[];let n=0,pc=-1;
   for(;;){const{done,value}=await rd.read();if(done)break;ds.push(value);n+=value.length;const p=Math.min(99,Math.floor(n*100/TONG_DL));if(p!==pc){pc=p;hienPct(p);}}
   const u=new Uint8Array(n);let o=0;for(const c of ds){u.set(c,o);o+=c.length;}
-  const s=new TextDecoder().decode(u);if(!s.startsWith('export default "'))throw new Error('sai dạng');hienPct(100);return s.slice(16,s.lastIndexOf('"'));}
+  const s=new TextDecoder().decode(u);if(!s.startsWith('export default "'))throw new Error('sai dạng');hienPct(100);setTimeout(()=>{const e=document.getElementById('goi-y');if(!window.__TAI_XONG)e.textContent=TX('dungMayBay');},400);return s.slice(16,s.lastIndexOf('"'));}
  catch(e){console.warn('[may-bay-ao] tải theo luồng lỗi, dùng import()',e);return(await import('./a320-du-lieu.js')).default;}}
 // <giai>
 async function giaiMoHinh(b64){   // base64 → gunzip → bỏ lọc (ngược với bước 5 của nen-mo-hinh-2.cjs) → ArrayBuffer .glb
- const r=await fetch('data:application/octet-stream;base64,'+b64);
- const buf=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+ const bs=atob(b64),u8=new Uint8Array(bs.length);for(let i=0;i<bs.length;i++)u8[i]=bs.charCodeAt(i);
+ const buf=await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
  const jl=new DataView(buf).getUint32(12,true),j=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,20,jl))),L=(j.extras&&j.extras.a3z)||[],bin=28+jl;
  const un=z=>(z>>>1)^-(z&1);
  for(const[bi,kieu]of L){const v=j.bufferViews[bi],o=bin+(v.byteOffset||0),n=v.byteLength,s=new Uint8Array(buf,o,n).slice(),d=new DataView(buf,o,n);
@@ -759,8 +759,8 @@ const BVH=await import('https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.7.6/build/
 THREE.BufferGeometry.prototype.computeBoundsTree=BVH.computeBoundsTree;THREE.Mesh.prototype.raycast=BVH.acceleratedRaycast;
 const V3=(x,y,z)=>new THREE.Vector3(x,y,z);
 const B64=await HUA_DL;   // chuỗi base64 trong a320-du-lieu.js
-const GLB=await giaiMoHinh(B64);
-const gltf=await new Promise((ok,loi)=>new GLTFLoader().parse(GLB,'',ok,loi));
+let gltf;try{if(typeof DecompressionStream==='undefined')throw new Error('thiếu DecompressionStream');const GLB=await giaiMoHinh(B64);gltf=await new Promise((ok,loi)=>new GLTFLoader().parse(GLB,'',ok,loi));}
+catch(e){console.error('[may-bay-ao] không dựng được máy bay',e);const g=document.getElementById('goi-y');g.textContent=TX('taiLoi');g.style.opacity=1;throw e;}
 document.getElementById('goi-y').textContent=TX('goiY');
 const MB=gltf.scene;MB.updateMatrixWorld(true);
 MB.traverse(o=>{if(o.isMesh&&!o.geometry.attributes.normal)o.geometry.computeVertexNormals();});   // file mô hình đã bỏ pháp tuyến cho nhẹ (nen-mo-hinh.cjs), tính lại ở đây
@@ -1037,7 +1037,7 @@ const KHUNG=(()=>{
     dung(xc,Y0+cao-.13,zL1-.08,wS+.06,.1,.08);dung(xc,Y0+cao-.13,zL0+.05,wS+.06,.1,.08);}
    {const thang=them(mergeGeometries(gl),vangT,true),xAn=ox-1.25,cu=sc.onBeforeRender;
     // màn hẹp (điện thoại) đẩy máy quay lùi ra sau mặt văn phòng: khi đó ẩn thang + lan can để không che máy bay
-    sc.onBeforeRender=function(r,s2,c,...k){thang.visible=!(c.position.x>xAn&&c.position.z>z0-1&&c.position.z<z1+1);return cu.call(this,r,s2,c,...k);};}
+    sc.onBeforeRender=function(r,s2,c,...k){let fp=false;try{fp=FP.bat;}catch(e){}thang.visible=fp||innerWidth>=900||!(c.position.x>xAn&&c.position.z>z0-1&&c.position.z<z1+1);return cu.call(this,r,s2,c,...k);};}
    // biển tên xưởng trên vách sau
    const bien=veCanvas(1024,160,(g,w,h)=>{g.fillStyle='#1E3A5C';g.fillRect(0,0,w,h);g.fillStyle='#fff';g.font='bold 70px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(TX('hangar'),w/2,h/2+4);});
    const bm=new THREE.Mesh(new THREE.PlaneGeometry(13,2),new THREE.MeshStandardMaterial({map:bien,roughness:.6}));bm.rotation.y=-Math.PI/2;bm.position.set(X1-.04,Y0+7.4,3);xg.add(bm);
@@ -1273,13 +1273,13 @@ const LOI=[
  {id:'nap',muc:'cn',ten:'Chốt nắp động cơ trái chưa cài',bat:o=>{CHOT_NAP.filter(c=>c.s<0&&c.x>=0).forEach(c=>c.tay.visible=o);},diem:()=>CHOT_NAP.filter(c=>c.s<0&&c.x>=0).map(c=>c.g.localToWorld(V(0,-.07,0))),bai:'Nắp văng ra khi cất cánh, như chuyến British Airways 762 năm 2013.'},
  {id:'quat',muc:'dc',ten:'Cánh quạt động cơ trái bị sứt',vat:sutQuat,diem:()=>[V(DC_TRAI.tip+.02,DC_TRAI.c.y+DC_TRAI.Rn*.45,DC_TRAI.c.z),V(DC_TRAI.tip+.02,DC_TRAI.c.y,DC_TRAI.c.z)],bai:'Cánh sứt làm rung, nặng thì gãy cánh. Phải đo vết sứt theo sổ tay bảo dưỡng.'},
  {id:'lop',muc:'cc',ten:'Lốp bánh chính phải mòn lộ lớp bố',vat:lopMon,diem:()=>[W3(lopMon)],bai:'Lộ lớp bố là phải thay lốp trước khi bay, lốp có thể nổ khi chạy đà.'},
- {id:'phanh',muc:'cc',ten:'Chốt mòn phanh ngắn hơn các bánh khác',bat:o=>{const c=CHOT_PHANH[0],k=o?.15:1;c.scale.set(1,k,1);c.position.z=c.userData.b.d.z+c.userData.b.ngoai*(c.userData.hub+.05*k);},diem:()=>[W3(CHOT_PHANH[0])],bai:'Máy bay chỉ được chứng nhận dừng kịp khi huỷ cất cánh với phanh còn trong giới hạn mòn. Quá giới hạn là không còn được bảo đảm. So với bánh bên cạnh là thấy.'},
- {id:'dau',muc:'cc',ten:'Rò dầu thủy lực dưới càng chính trái',bat:o=>{vungDau.visible=vetDau.visible=o;},diem:()=>[W3(vungDau),W3(vetDau)],bai:'Rò dầu thì mất áp một mạch thủy lực: ảnh hưởng phanh, càng, cánh lái.'},
+ {id:'phanh',muc:'cc',ten:'Chốt mòn phanh đã thụt tới vạch giới hạn (bánh chính)',bat:o=>{const c=CHOT_PHANH[0],k=o?.15:1;c.scale.set(1,k,1);c.position.z=c.userData.b.d.z+c.userData.b.ngoai*(c.userData.hub+.05*k);},diem:()=>[W3(CHOT_PHANH[0])],bai:'Máy bay chỉ được chứng nhận dừng kịp khi huỷ cất cánh với phanh còn trong giới hạn mòn. Quá giới hạn là không còn được bảo đảm. So với bánh bên cạnh giúp phát hiện; vạch giới hạn mới là tiêu chí.'},
+ {id:'dau',muc:'cc',ten:'Rò dầu thủy lực dưới càng chính trái',bat:o=>{vungDau.visible=vetDau.visible=o;},diem:()=>[W3(vungDau),W3(vetDau)],bai:'Rò nhiều có thể làm cạn dầu một hệ thống thủy lực: ảnh hưởng phanh, càng, cánh lái. Phải phân biệt thấm và rò theo giới hạn trong AMM.'},
  {id:'den',muc:'den',ten:'Kính đèn đầu cánh trái bị vỡ',bat:o=>{const d=DEN_CANH.find(d=>d.w.z<0);if(d){d.o.material.color.setHex(o?0x3A3F4A:d.mau);if(d.o.userData.quang)d.o.userData.quang.visible=!o;}},diem:()=>DEN_CANH.filter(d=>d.w.z<0).map(d=>d.w),bai:'Đèn vị trí bắt buộc khi bay đêm. Phải tra MEL, có thể phải thay trước khi bay.'},
  {id:'phong',muc:'pt',ten:'Thiếu một dải phóng tĩnh điện (cánh trái)',bat:o=>{PHONG[1].m.visible=!o;},diem:()=>[W3(PHONG[1].m)],bai:'Được bay hay không tuỳ danh sách CDL, nhưng bắt buộc phải ghi vào sổ.'},
  {id:'apuchim',muc:'apu',ten:'Tổ chim trong cửa hút gió APU',laGo:1,vat:toChim,diem:()=>[APU_HUT.p.clone()],bai:'Chạy APU khi cửa hút bị chặn là hỏng APU, có thể cháy. Chim có thể làm tổ rất nhanh khi máy bay đỗ qua đêm.'},
  {id:'apudau',muc:'apu',ten:'Vệt dầu dưới ống xả APU',vat:vetApu,diem:()=>[W3(vetApu)],bai:'Dầu chảy ở APU có thể là rò rỉ bên trong, phải kiểm trước khi cho chạy.'},
- {id:'hangmo',muc:'hang',ten:'Cửa khoang hàng chưa khoá hẳn (tay nắm thò ra)',vat:tayNam,diem:()=>[W3(tayNam)],bai:'Cửa hàng mở khi bay là mất áp suất cabin, cửa có thể bung ra.'},
+ {id:'hangmo',muc:'hang',ten:'Cửa khoang hàng chưa khoá hẳn (tay nắm thò ra)',vat:tayNam,diem:()=>[W3(tayNam)],bai:'Cửa chưa khoá có thể bung ra khi bay, làm mất áp suất cabin đột ngột và hỏng kết cấu.'},
  {id:'mop',muc:'hang',ten:'Vết móp ở vỏ gần cửa khoang hàng',vat:mop,diem:()=>[W3(mop)],bai:'Móp do xe mặt đất va phải được đo theo sổ tay sửa chữa kết cấu (SRM). Bỏ qua có thể làm rạn vỏ khi tăng áp.'},
 ];
 LOI.forEach(l=>{if(l.boc){l.vat=l.boc.g;l.diem=()=>l.boc.laBang?[l.boc.p.g.localToWorld(V(0,0,0))]:[l.boc.diemCo,V(l.boc.diemCo.x,l.boc.diemCo.y-.5,l.boc.diemCo.z)];}
@@ -1293,7 +1293,8 @@ function datVong(ds){VONG.forEach(s=>{s.visible=false;s.userData.dung=0;});ds.fo
 const DAU_LOI=new Map();   // lỗi đã ghi sổ: chấm vàng
 // ---------- camera ----------
 const theEl=document.getElementById('the');
-const dk=new OrbitControls(cam,r.domElement);dk.enableDamping=true;dk.dampingFactor=.08;dk.minDistance=1;dk.maxDistance=34;dk.maxPolarAngle=Math.PI*.6;
+const dk=new OrbitControls(cam,r.domElement);dk.enableDamping=true;dk.dampingFactor=.08;dk.minDistance=1;dk.maxDistance=34;dk.zoomSpeed=1.8;dk.zoomToCursor=true;   // phóng nhanh hơn và về chỗ con trỏ/ngón tay (sinh viên khó lại gần)
+dk.maxPolarAngle=Math.PI*.6;
 function kichCo(){W=innerWidth;H=innerHeight;r.setSize(W,H);cam.aspect=W/H;capKhung();}
 function capKhung(){const mo=!theEl.classList.contains('an');if(mo){const b=theEl.getBoundingClientRect();if(W>=900)cam.setViewOffset(W,H,(b.width+16)/2,0,W,H);else cam.setViewOffset(W,H,0,(H-b.top)/2,W,H);}else cam.clearViewOffset();cam.updateProjectionMatrix();}
 new ResizeObserver(()=>capKhung()).observe(theEl);addEventListener('resize',kichCo);kichCo();
@@ -1337,11 +1338,11 @@ const banKinhCham=()=>matchMedia('(pointer:coarse)').matches?36:24;
 // Cách xử lý: A = xử lý ngay trước khi bay; B = ghi sổ, hoãn theo MEL/CDL; C = chưa cho bay, đánh giá theo AMM/SRM rồi mới quyết
 const XU={A:'Xử lý ngay trước khi bay',B:'Ghi sổ, hoãn theo MEL/CDL',C:'Chưa cho bay: đánh giá theo AMM/SRM rồi mới quyết'};
 const THEM={boc1:['34','A','Gỡ bọc trước khi đóng cửa.'],boc2:['34','A','Gỡ bọc trước khi đóng cửa.'],boc3:['34','A','Gỡ bọc trước khi đóng cửa.'],bang:['34','A','Gỡ băng keo, kiểm lỗ không còn keo dính.'],
- chotlai:['32','A','Rút chốt, cất vào chỗ quy định, báo tổ lái.'],cole:['—','A','Nhặt vật lạ, kiểm cửa hút động cơ không có gì lọt vào.'],nap:['71','A','Cài lại từng chốt, kiểm chốt nằm phẳng và ghi vào sổ kỹ thuật.'],
+ chotlai:['32','A','Rút chốt, cất vào chỗ quy định, báo tổ lái.'],cole:['—','A','Nhặt vật lạ, kiểm cửa hút động cơ không có gì lọt vào, và báo kiểm kê dụng cụ (của ai, còn thiếu gì không).'],nap:['71','A','Cài lại từng chốt, kiểm chốt nằm phẳng và ghi vào sổ kỹ thuật.'],
  quat:['72','C','Vết sứt phải được đo theo giới hạn trong sổ tay bảo dưỡng. Trong giới hạn mới được bay.'],lop:['32','A','Lộ lớp bố là phải thay lốp. Không có lốp thay thì máy bay nằm đất.'],
  phanh:['32','A','Chốt mòn tới vạch là phải thay bộ phanh trước khi bay.'],dau:['29','C','Phải tìm chỗ rò và so với giới hạn rò rỉ trong sổ tay trước khi cho bay.'],
  den:['33','AB','Thay bóng hoặc kính nếu có sẵn; nếu không, tra MEL: thường được hoãn kèm điều kiện (ví dụ chỉ bay ban ngày).'],
- phong:['23','B','Thiếu dải phóng tĩnh điện được hoãn theo danh sách sai lệch cấu hình (CDL) nếu trong số lượng cho phép, và phải ghi sổ.'],
+ phong:['23','AB','Thay nếu có sẵn; nếu không, hoãn theo danh sách sai lệch cấu hình (CDL) nếu trong số lượng cho phép, và phải ghi sổ.'],
  apuchim:['49','A','Gỡ tổ chim, soi đèn kiểm cửa hút và đường khí không còn mảnh vụn.'],apudau:['49','C','Kiểm rò rỉ và mức tiêu hao dầu APU theo AMM trước khi cho chạy APU.'],
  hangmo:['52','A','Đóng và khoá cửa đúng quy trình, kiểm tay nắm nằm phẳng và đèn báo cửa trên buồng lái đã tắt.'],mop:['53','C','Đánh dấu, đo độ sâu và kích thước vết móp theo sổ tay sửa chữa kết cấu (SRM); vượt giới hạn thì không cho bay.'],
  aplop:['32','A','Thiếu hơn 10% so với áp suất chuẩn: phải tháo thay lốp (lốp có thể đã hỏng bên trong).']};
@@ -1375,8 +1376,9 @@ function kiemTra(muc,diem){const ph=PHIEU.find(x=>x.id===muc);if(!ph)return true
  if(!duGan(diem,ph.gan)){bao(TX('laiGan'),1);return false;}
  if(ph.cui&&cam.position.y>CUI_Y){bao(TX('cuiXuong'),1);return false;}return true;}
 let xuong=null;
-r.domElement.addEventListener('pointerdown',e=>{xuong=[e.clientX,e.clientY];});
-r.domElement.addEventListener('pointerup',e=>{if(!xuong||Math.hypot(e.clientX-xuong[0],e.clientY-xuong[1])>6)return;xuong=null;
+const ngon=new Set();r.domElement.addEventListener('pointerdown',e=>{ngon.add(e.pointerId);xuong=ngon.size>1?null:[e.clientX,e.clientY];});
+for(const t of['pointercancel','pointerleave'])r.domElement.addEventListener(t,e=>ngon.delete(e.pointerId));
+r.domElement.addEventListener('pointerup',e=>{const nhieu=ngon.size>1;ngon.delete(e.pointerId);if(nhieu)xuong=null;if(!xuong||Math.hypot(e.clientX-xuong[0],e.clientY-xuong[1])>6)return;xuong=null;
  if(ca&&!ca.xong&&dungCu==='do')return doApSuat(e);
  const k=chamVao(e);if(!k){if(ca&&!ca.xong&&!ca.nhanh){const v=document.createElement('div');v.className='vong-cham';v.style.left=e.clientX+'px';v.style.top=e.clientY+'px';document.body.appendChild(v);setTimeout(()=>v.remove(),700);bao(TX('khongCoGi'),0,1600);}return;}if(FP.bat)FP.vuon();
  if(k.loi&&ca.nhanh)return nhanhTim(k.loi);
@@ -1400,11 +1402,13 @@ function doApSuat(e){const b=timGan(e,BANH.map((b,i)=>[i,[matBanh(b),V(b.d.x+b.R
 // hỏi cách xử lý
 function hoiXuLy(l,moTa){hoi.querySelector('#hoi-ten').textContent=(l.laGo?TX('phatHien'):TX('hongHoc'))+l.ten;hoi.querySelector('#hoi-chu').textContent=moTa||(ca&&ca.kho==='kho'?TX('ghiSoChon'):TX('ghiSoChon2'));
  const nut=hoi.querySelector('#hoi-nut');nut.innerHTML='';Object.entries(XU).forEach(([k,v])=>{const b=document.createElement('button');b.innerHTML='<b>'+k+'</b> '+v;b.onclick=()=>{hoi.style.display='none';ghiSo(l,k);};nut.appendChild(b);});
- hoi.style.display='flex';}
+ hoi.querySelector('#hoi-huy').hidden=false;hoi.style.display='flex';}
 function ghiSo(l,chonXu){l.thay=1;l.chon=chonXu;l.luc=gioCa();
  if(l.laGo&&chonXu==='A'){l.bat(false);bao(TX('daXuLy')+l.ten);}
  else{bao(TX('daGhiSo')+l.ten,1);if(l.diem().length){let s=DAU_LOI.get(l);if(!s){s=vongMoi(texDau);DAU_LOI.set(l,s);}s.position.copy(l.diem()[0]).add(V(0,.25,0));s.visible=true;}}
- if(ca&&ca.kho!=='kho'&&!ca.nhanh){const dung=l.dung.includes(chonXu);setTimeout(()=>bao(dung?TX('xuDung')+' '+l.cach:TX('xuSai')+' '+l.dung.split('').map(k=>k+' ('+XU[k]+')').join(TX('hoac'))+'. '+l.cach,!dung,7000),1300);}
+ if(ca&&ca.kho!=='kho'&&!ca.nhanh){const dung=l.dung.includes(chonXu);
+  hoi.querySelector('#hoi-ten').textContent=(dung?TX('xuDung'):TX('xuSai')+' '+l.dung.split('').map(k=>k+' ('+XU[k]+')').join(TX('hoac'))+'.');
+  hoi.querySelector('#hoi-chu').textContent=l.cach;const nut=hoi.querySelector('#hoi-nut');nut.innerHTML='';const b=document.createElement('button');b.textContent=TX('tiepTuc');b.onclick=()=>{hoi.style.display='none';huy.hidden=false;};nut.appendChild(b);const huy=hoi.querySelector('#hoi-huy');huy.hidden=true;hoi.style.display='flex';}
  capCa();}
 // ---------- đếm người chơi (GA4): chỉ gửi khi trang bọc ngoài có gtag; artifact không có thì im lặng ----------
 function guiSK(ten,o){try{if(window.gtag)gtag('event',ten,o||{})}catch(e){}}
@@ -1427,7 +1431,7 @@ function docChuoi(){try{const c=JSON.parse(localStorage.getItem('mba-chuoi')||'n
 function chuoiHienTai(){const c=docChuoi(),h=ngayVN();return c.ngay===h||c.ngay===truNgay(h,1)?c.n:0;}
 function ghiChuoi(ngay){const c=tinhChuoi(docChuoi(),ngay);try{localStorage.setItem('mba-chuoi',JSON.stringify(c));}catch(e){}return c;}
 function tron(a,rnd=Math.random){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-const DO_KHO={de:{ten:'Dễ',n:[3,4],dem:0,toc:8,goiY:1},thuong:{ten:'Thường',n:[4,6],dem:.35,toc:12},kho:{ten:'Khó',n:[6,8],dem:.6,toc:16},nhanh:{ten:'⚡ 3 phút',n:[5,7],dem:0,toc:12,nhanh:1}};
+const DO_KHO={de:{ten:'Dễ',n:[3,4],dem:0,toc:5,goiY:1},thuong:{ten:'Thường',n:[4,6],dem:.35,toc:7},kho:{ten:'Khó',n:[6,8],dem:.6,toc:10},nhanh:{ten:'⚡ 3 phút',n:[5,7],dem:0,toc:12,nhanh:1}};
 if(NN==='en')for(const k in DO_KHO)if(EN_ND.kho[k])DO_KHO[k].ten=EN_ND.kho[k];
 function chonDoKho(){dongThe();const h=ngayVN(),daXong=docChuoi().ngay===h,cn=chuoiHienTai();
  theEl.innerHTML='<h2>'+TX('caMoiTieuDe')+'</h2><div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">'+
@@ -1447,7 +1451,7 @@ function batCa(kho='thuong',ngay=null){const DK=DO_KHO[kho]||DO_KHO.thuong,rnd=n
  theEl.classList.remove('an');capCa();capKhung();if(W<900&&!DK.nhanh)bao(TX('caGonHuong'),0,5200);vungChon='mui';doiBen=false;capVung();capBen();bayToi(VUNG[0][2]);goiY.style.opacity=0;
  nutCa.textContent=TX('thoatCa');nutCa.classList.remove('to');nutKy.hidden=false;nutDo.hidden=false;
  if(DK.goiY){const c=ca;setTimeout(()=>{if(ca===c)datVong(c.loi.flatMap(l=>MUC[l.muc]?MUC[l.muc].diem():[]));},1200);}if(DK.nhanh)batNhanh();guiSK('a320_bat_dau',{loai:loaiCa(ca),ngon_ngu:NN});}   // mức Dễ: vòng sáng chỉ chỗ có lỗi
-function capCa(){const d=document.getElementById('phieu');if(!d||!ca)return;const g=gioCa();
+function capCa(){const d=document.getElementById('phieu');document.body.classList.toggle('co-phieu',!!d);if(!d||!ca)return;const g=gioCa();
  PHIEU.forEach((ph,i)=>{if(xong(ph)&&!ca.thuTu.includes(ph.id)){ca.thuTu.push(ph.id);if(PHIEU.slice(0,i).every(p=>ca.thuTu.includes(p.id)))ca.dungThu++;}});
  const tiep=PHIEU.find(ph=>!xong(ph));
  // chỉ vẽ lại phần nào đổi: giờ đổi mỗi giây, danh sách giữ nguyên để bấm dòng không bị mất
@@ -1466,17 +1470,17 @@ function kySo(){const thieu=PHIEU.filter(ph=>!xong(ph));
   document.getElementById('ket-nut').textContent=TX('quayLai');document.getElementById('ket-dong').textContent=TX('vanKy');ket.dataset.buoc='hoi';ket.style.display='flex';return;}
  if(!kySo.so)return soKyThuat(thieu);
  kySo.chac=0;kySo.so=0;const g=ca.gioXong=gioCa(),tre=Math.max(0,Math.ceil((g-2700)/60)),thay=ca.loi.filter(l=>l.thay),sot=ca.loi.filter(l=>!l.thay),dungXu=thay.filter(l=>l.dung.includes(l.chon));
- const nguy=sot.filter(l=>l.dung!=='B');
- const diem=Math.max(0,Math.round(50*thay.length/ca.loi.length+30*(thay.length?dungXu.length/ca.loi.length:0)+20*(PHIEU.length-thieu.length)/PHIEU.length-Math.min(15,tre)));
+ const bayLoi=thay.filter(l=>!l.dung.includes(l.chon)&&l.chon!=='C'),nguy=sot.filter(l=>l.dung!=='B').concat(bayLoi);   // xử lý sai mà vẫn cho bay = như sót lỗi
+ const diem=Math.max(0,Math.round(50*thay.length/ca.loi.length+30*(thay.length?dungXu.length/ca.loi.length:0)+20*(PHIEU.length-thieu.length)/PHIEU.length-Math.min(15,tre)-20*bayLoi.length));
  document.getElementById('ket-tieu').textContent=nguy.length?TX('kqNguy'):sot.length?TX('kqSot'):dungXu.length===thay.length?TX('kqDat'):TX('kqSai');
  const hang=(l,ok,x)=>'<tr><td>'+l.ata+'</td><td>'+l.ten+'</td><td>'+x+'</td><td>'+(ok?'<span class="v">✓</span>':'<span class="x">✗</span>')+'</td></tr>';
- document.getElementById('ket-chu').innerHTML='<p>'+TX('diemCa')+': <b style="font-size:20px;color:var(--vang)">'+diem+'/100</b> · '+TX('timLoi',thay.length,ca.loi.length)+' · '+TX('phieuMuc',PHIEU.length-thieu.length,PHIEU.length)+' · '+(tre?'<span class="x">'+TX('chamChuyen',tre)+'</span>':thieu.length?'':'<span class="v">'+TX('dungGio')+'</span>')+'</p>'+
+ document.getElementById('ket-chu').innerHTML='<p>'+TX('diemCa')+': <b style="font-size:20px;color:var(--vang)">'+diem+'/100</b> · '+TX('timLoi',thay.length,ca.loi.length)+' · '+TX('phieuMuc',PHIEU.length-thieu.length,PHIEU.length)+(tre?' · <span class="x">'+TX('chamChuyen',tre)+'</span>':thieu.length?'':' · <span class="v">'+TX('dungGio')+'</span>')+'</p>'+
   '<div style="overflow-x:auto"><table class="so"><tr><th>ATA</th><th>'+TX('thHong')+'</th><th>'+TX('thXuLy')+'</th><th></th></tr>'+thay.map(l=>hang(l,l.dung.includes(l.chon),l.chon+' · '+XU[l.chon])).join('')+sot.map(l=>hang(l,0,'<span class="x">'+TX('khongPhatHien')+'</span>')).join('')+'</table></div>'+
   '<h3 style="text-align:left;margin:12px 0 4px;color:var(--vang);font-size:14px">'+TX('cachDung')+'</h3><ul style="text-align:left">'+ca.loi.map(l=>'<li><b>'+l.ten+'</b> → '+l.dung.split('').map(k=>k+' ('+XU[k]+')').join(TX('hoac'))+'. '+l.cach+'</li>').join('')+'</ul>'+
-  (sot.length?'<div style="text-align:left;margin:12px 0 0;padding:8px 10px;border:2px solid var(--do);border-radius:10px;background:rgba(255,90,90,.08)"><h3 style="margin:0 0 4px;color:var(--do);font-size:14px">'+TX('hauQua')+'</h3><ul style="margin:0;padding-left:18px">'+sot.map(l=>'<li><b>'+l.ten+'</b>: '+l.bai+'</li>').join('')+'</ul><p style="font-size:11px;color:var(--phu);margin:4px 0 0">'+TX('hauQuaNguon')+'</p></div>':'')+
+  (sot.length||bayLoi.length?'<div style="text-align:left;margin:12px 0 0;padding:8px 10px;border:2px solid var(--do);border-radius:10px;background:rgba(255,90,90,.08)"><h3 style="margin:0 0 4px;color:var(--do);font-size:14px">'+TX('hauQua')+'</h3><ul style="margin:0;padding-left:18px">'+sot.map(l=>'<li><b>'+l.ten+'</b>: '+l.bai+'</li>').join('')+bayLoi.map(l=>'<li><b>'+l.ten+'</b> <span class="x">('+TX('bayLoi',l.chon)+')</span>: '+l.bai+'</li>').join('')+'</ul><p style="font-size:11px;color:var(--phu);margin:4px 0 0">'+TX('hauQuaNguon')+'</p></div>':'')+
   (thieu.length?'<div style="text-align:left">'+TX('khaiMan')+'</div>':'')+
   '<p style="text-align:left;font-size:13px">'+TX('theoThuTu',ca.dungThu,PHIEU.length)+'</p>'+
-  (ca.ngay?(diem>=50||PHIEU.length-thieu.length>=10?(c=>'<p style="font-size:15px">🔥 '+TX('chuoiKq',c.n,c.best)+'</p>')(ghiChuoi(ca.ngay)):'<p style="font-size:13px;color:var(--phu)">'+TX('chuoiChua')+'</p>'):'')+
+  (ca.ngay?(!nguy.length&&(diem>=50||PHIEU.length-thieu.length>=10)?(c=>'<p style="font-size:15px">🔥 '+TX('chuoiKq',c.n,c.best)+'</p>')(ghiChuoi(ca.ngay)):'<p style="font-size:13px;color:var(--phu)">'+TX('chuoiChua')+'</p>'):'')+
   '<p style="font-size:12px;color:var(--phu)">'+TX('ghiChuATA')+'</p>'+nutGopY(TX('ketQuaCa')+' · '+ca.loi.map(l=>l.ten).join('; '));
  sot.forEach(l=>{if(!l.diem().length)return;let v=DAU_LOI.get(l);if(!v){v=vongMoi(texDau);DAU_LOI.set(l,v);}v.position.copy(l.diem()[0]).add(V(0,.25,0));v.visible=true;});
  document.getElementById('ket-nut').textContent=TX('caMoi');document.getElementById('ket-dong').textContent=TX('xemLai');ket.dataset.buoc='xong';ket.style.display='flex';ca.xong=1;guiXong('ky',diem,thay.length,sot.length);nutKy.hidden=true;nutDo.hidden=true;dungCu=null;capCa();}
@@ -1656,8 +1660,9 @@ const FP=(()=>{
 {const dau=document.getElementById('dau'),ng=document.getElementById('nguon'),day=document.getElementById('day');
  const xep=()=>{const hep=innerWidth<900;
   ng.style.top=hep?Math.round(dau.getBoundingClientRect().bottom+4)+'px':'';
-  const yHud=hep?Math.round(ng.getBoundingClientRect().bottom+6):12;HUD.style.top=hep?yHud+'px':'';
-  const coHud=!HUD.hidden;baoEl.style.top=coHud?Math.round(HUD.getBoundingClientRect().bottom+8)+'px':hep?Math.round(ng.getBoundingClientRect().bottom+6)+'px':'';
+  const dayDau=Math.max(dau.getBoundingClientRect().bottom,ng.getBoundingClientRect().bottom);   // dòng nguồn có thể đang ẩn (trong ca) → bottom=0
+  const yHud=hep?Math.round(dayDau+6):12;HUD.style.top=hep?yHud+'px':'';
+  const coHud=!HUD.hidden;baoEl.style.top=coHud?Math.round(HUD.getBoundingClientRect().bottom+8)+'px':hep?Math.round(dayDau+6)+'px':'';
   theEl.style.bottom=hep?Math.round(innerHeight-day.getBoundingClientRect().top+8)+'px':'';capKhung();};
  window.__xep=xep;addEventListener('resize',xep);const ro=new ResizeObserver(xep);[dau,ng,day,HUD].forEach(e=>ro.observe(e));xep();}
 // ---------- vòng lặp ----------
@@ -1750,6 +1755,6 @@ setTimeout(()=>goiY.style.opacity=0,7000);
 
 // ---------- đã tải xong: bật các nút; điện thoại lần đầu: nhắc cách điều khiển ----------
 document.body.classList.add('san-sang');
-try{if(matchMedia('(pointer:coarse)').matches&&!localStorage.getItem('mba-da-huong')){localStorage.setItem('mba-da-huong','1');setTimeout(()=>bao(TX('huongDan'),0,5000),600);}}catch(e){}
+try{if(matchMedia('(pointer:coarse)').matches&&!localStorage.getItem('mba-da-huong')){localStorage.setItem('mba-da-huong','1');setTimeout(()=>{goiY.style.opacity=0;bao(TX('huongDan'),0,5000);},600);}}catch(e){}
 </script>
 </body></html>
