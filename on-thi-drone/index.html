@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ôn thi giấy phép drone hạng A/B – 205 câu miễn phí</title>
-<meta name="description" content="Ôn thi lý thuyết giấy phép điều khiển drone hạng A/B theo NĐ 288/2025 và TT 146/2025: 205 câu tự soạn có giải thích, thi thử 100 câu 120 phút. Miễn phí, không phải đề thi chính thức.">
+<title>Ôn thi giấy phép drone hạng A/B – 198 câu miễn phí</title>
+<meta name="description" content="Ôn thi lý thuyết giấy phép điều khiển drone hạng A/B theo NĐ 288/2025 và TT 146/2025: 198 câu tự soạn có giải thích và nguồn, thi thử 100 câu 120 phút. Miễn phí, không phải đề thi chính thức.">
 <link rel="canonical" href="https://banhmi-collab.github.io/on-thi-drone/">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8TG4SYPDPV"></script>
 <script>(function(){var t=/[?&]test=1/.test(location.search);try{if(t)localStorage.setItem("warmjar_test","1");t=t||localStorage.getItem("warmjar_test")==="1"}catch(e){}window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config","G-8TG4SYPDPV",{page_title:"on-thi-drone",trang:"on-thi-drone",debug_mode:t||undefined,loai_nguoi_choi:t?"thu":"nguoi_choi"});})();</script>
-
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f3f6f4;color:#1d2a24;font-size:17px;line-height:1.5}
@@ -39,6 +38,10 @@ h1{font-size:22px;margin:4px 0 4px}
 ul.ds{padding-left:18px;font-size:15px}
 ul.ds li{margin:6px 0}
 .hide{display:none}
+.linkBao{background:none;border:0;color:#8a5a00;font-size:13px;text-decoration:underline;padding:8px 0 0;cursor:pointer}
+.hopBao{margin-top:8px;background:#fff7e0;border:1px solid #f0d78a;border-radius:10px;padding:10px;font-size:14px}
+.hopBao label{display:block;margin:4px 0}
+.hopBao textarea{width:100%;min-height:60px;font:inherit;font-size:14px;margin-top:6px;border:1px solid #d8c88f;border-radius:8px;padding:6px}
 </style>
 </head>
 <body>
@@ -47,7 +50,7 @@ ul.ds li{margin:6px 0}
 <div id="home">
   <h1>🚁 Ôn thi giấy phép điều khiển drone</h1>
   <p class="sub">Hạng A / B theo NĐ 288/2025 và khung đào tạo TT 146/2025 – <span id="tongCau"></span> câu</p>
-  <div class="note">⚠️ <b>Bản thử.</b> Chủ đề chia theo 11 nội dung đào tạo của Thông tư 146/2025/TT-BQP. Câu luật trích nguyên văn NĐ 288/2025. Câu kỹ thuật tự soạn từ kiến thức bay chung. <b>Không phải đề thi chính thức</b> – mỗi cơ sở đào tạo tự ra đề, chưa có bộ đề công khai. Thấy câu nào sai, bạn báo giúp nhé.</div>
+  <div class="note">⚠️ <b>Bản thử.</b> Chủ đề chia theo 11 nội dung đào tạo của Thông tư 146/2025/TT-BQP. Câu luật trích nguyên văn NĐ 288/2025. Câu kỹ thuật tự soạn, mỗi câu ghi nguồn công khai đã tra (tài liệu FAA, sách hướng dẫn DJI, khí tượng…); câu không tìm được nguồn đã bỏ. <b>Không phải đề thi chính thức</b> – mỗi cơ sở đào tạo tự ra đề, chưa có bộ đề công khai. Thấy câu nào sai, bấm <b>⚠️ Báo câu này sai</b> ngay dưới câu đó.</div>
 
   <div class="card">
     <b>📝 Thi thử</b>
@@ -71,6 +74,7 @@ ul.ds li{margin:6px 0}
     <p class="q" id="cauHoi"></p>
     <div id="luaChon"></div>
     <div id="giaiThich"></div>
+    <div id="baoSai"></div>
   </div>
   <div class="row">
     <button class="btn b3" id="nutTruoc" onclick="doiCau(-1)">← Trước</button>
@@ -143,6 +147,7 @@ function ve(){
   });
   $("luaChon").innerHTML=h;
   $("giaiThich").innerHTML=(cheDo==="hoc"&&chon[i]!==null)?giai(c,chon[i]):"";
+  $("baoSai").innerHTML=daBao[c.q]?'<div class="nguon">✓ Đã gửi báo lỗi câu này, cảm ơn bạn!</div>':'<button class="linkBao" onclick="moBao()">⚠️ Báo câu này sai</button>';
   $("nutTruoc").disabled=i===0;
   $("nutSau").textContent=i===ds.length-1?(cheDo==="thi"?"Nộp bài ✓":"Xong ✓"):"Tiếp →";
 }
@@ -151,6 +156,20 @@ function tra(k){if(cheDo==="hoc"&&chon[i]!==null)return;chon[i]=k;ve()}
 function doiCau(b){
   if(b>0&&i===ds.length-1){ if(cheDo==="thi")nopBai(); else veNha(); return; }
   i=Math.min(ds.length-1,Math.max(0,i+b));ve();window.scrollTo(0,0);
+}
+const FORM_BAO="https://docs.google.com/forms/d/e/1FAIpQLSfYvW4dxvNcneTLA6rTK5hA3_24VJ8nTW2_SLFT9_qN69rqrg/formResponse";
+const daBao={};
+function moBao(){
+  const lo=["Đáp án đúng bị sai","Giải thích sai hoặc khó hiểu","Luật/quy định đã đổi","Câu hỏi khó hiểu","Lỗi khác"];
+  $("baoSai").innerHTML='<div class="hopBao"><b>Câu này sai ở đâu?</b>'+lo.map((t,k)=>'<label><input type="radio" name="loaiBao" value="'+t+'"'+(k?'':' checked')+'> '+t+'</label>').join("")+'<textarea id="ghiChuBao" maxlength="500" placeholder="Ghi thêm nếu muốn (vd: theo tài liệu nào thì đúng là gì). Đừng ghi tên hay số điện thoại."></textarea><div class="row" style="margin-top:6px"><button class="btn b3" onclick="ve()">Thôi</button><button class="btn b1" onclick="guiBao()">Gửi</button></div></div>';
+}
+function guiBao(){
+  const c=ds[i],loai=(document.querySelector('input[name=loaiBao]:checked')||{}).value||"",ghi=$("ghiChuBao").value.trim().slice(0,500);
+  const noiDung="Câu: "+c.q+"\nĐáp án trang ghi đúng: "+c.a[c.d]+"\nChủ đề: "+c.cd+"\nLỗi: "+loai+"\nGhi chú: "+(ghi||"(không)")+"\nChế độ: "+cheDo+"\nTrang: "+location.host+location.pathname;
+  const f=new FormData();f.append("entry.1484892782",noiDung);
+  fetch(FORM_BAO,{method:"POST",mode:"no-cors",body:f}).catch(()=>{});
+  try{gtag("event","drone_bao_sai",{chu_de:c.cd,loai:loai})}catch(e){}
+  daBao[c.q]=1;ve();
 }
 function nopBai(){
   if(cheDo==="thi"&&chon.includes(null)&&Date.now()<hetGio&&!window._hoiNop){
@@ -174,8 +193,8 @@ function veNha(){clearInterval(demGio);hien("home")}
 veDanhSach();$("tongCau").textContent=CAU.length;
 </script>
 <script>(function(){function g(n,p){try{gtag("event",n,p)}catch(e){}}
-var b=window.batDauThi;window.batDauThi=function(n,p,m,h){b.apply(this,arguments);g("drone_thi_bat_dau",{hang:hang,so_cau:soCau})};
+var b=window.batDauThi;window.batDauThi=function(){b.apply(this,arguments);g("drone_thi_bat_dau",{hang:hang,so_cau:soCau})};
 var c=window.hocChuDe;window.hocChuDe=function(k){c.apply(this,arguments);g("drone_hoc_chu_de",{chu_de:k})};
-var d=window.nopBai;window.nopBai=function(){var x=window._hoiNop,th=cheDo==="thi";d.apply(this,arguments);if(th&&!window._hoiNop){var dung=ds.filter(function(q,k){return chon[k]===q.d}).length,pt=Math.round(dung/ds.length*100);g("drone_thi_xong",{hang:hang,so_cau:ds.length,diem:pt,dat:pt>=moc?"co":"khong"})}};})();</script>
+var d=window.nopBai;window.nopBai=function(){var th=cheDo==="thi";d.apply(this,arguments);if(th&&!window._hoiNop){var dung=ds.filter(function(q,k){return chon[k]===q.d}).length,pt=Math.round(dung/ds.length*100);g("drone_thi_xong",{hang:hang,so_cau:ds.length,diem:pt,dat:pt>=moc?"co":"khong"})}};})();</script>
 </body>
 </html>
