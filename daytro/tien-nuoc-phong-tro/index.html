@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cách tính tiền nước phòng trọ (giá nước TP.HCM) — có máy tính</title>
+<meta name="description" content="Tiền nước phòng trọ tính thế nào? Giá nước sinh hoạt TP.HCM theo định mức 4 khối/người, cộng thuế và phí thoát nước. Nhập số khối và số người là ra tiền, so với giá chủ trọ thu.">
+<link rel="canonical" href="https://banhmi-collab.github.io/daytro/tien-nuoc-phong-tro/">
+<meta property="og:title" content="Cách tính tiền nước phòng trọ — có máy tính"><meta property="og:description" content="Nhập số khối nước và số người ở, biết tiền nước theo giá sinh hoạt TP.HCM."><meta property="og:image" content="https://banhmi-collab.github.io/daytro/gioi-thieu/khach.webp"><meta property="og:url" content="https://banhmi-collab.github.io/daytro/tien-nuoc-phong-tro/">
+<meta name="theme-color" content="#E4EEE6">
+<link rel="preload" href="../font/Mali-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Mali;src:url('../font/Mali-SemiBold.woff2') format('woff2');font-display:swap}*{box-sizing:border-box}body{margin:0;color:#342f29;background:#E4EEE6;font:17px/1.7 system-ui,sans-serif}main{max-width:820px;margin:auto;padding:24px}h1,h2{font-family:Mali,cursive;line-height:1.25}h1{font-size:clamp(30px,5vw,46px);margin:12px 0 18px}h2{font-size:27px;margin:38px 0 14px}.nhan{font-size:13px;letter-spacing:.08em;font-weight:700}a{color:#314b38}a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8a382c;outline-offset:3px}
+table{border-collapse:collapse;width:100%;background:#fff9ed;font-size:16px}th,td{border:1px solid #9aaa9d;padding:8px 10px;text-align:left}th{background:#d6e3d8}
+.may{background:#fff9ed;border:3px solid #344e3d;border-radius:16px;padding:18px 20px;margin:18px 0}.may label{display:block;font-weight:700;margin-top:10px}.may input,.may select{font:inherit;width:100%;max-width:320px;min-height:44px;padding:6px 10px;border:2px solid #56614e;border-radius:8px;background:#fff}.kq{font-size:20px;font-weight:750;margin-top:14px}.kq small{display:block;font-size:15px;font-weight:400}
+.choi{display:inline-block;background:#344e3d;color:#fff;text-decoration:none;font-weight:750;padding:14px 26px;border-radius:12px;box-shadow:4px 4px 0 #b9cbbb;margin:12px 0;font-size:19px}.hop{background:#f3e3c6;border-radius:14px;padding:16px 20px;margin:28px 0}
+details{padding:14px 0;border-bottom:1px solid #9aaa9d}summary{font-weight:700;cursor:pointer;min-height:44px}.phu{font-size:14px}footer{margin-top:40px;padding:24px 0;border-top:2px solid #9aaa9d;font-size:14px}.lien{display:flex;flex-wrap:wrap;gap:10px 18px}
+@media(max-width:650px){main{padding:18px}h2{font-size:23px}table{font-size:14px}th,td{padding:6px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Giá nước sinh hoạt ở TP.HCM là bao nhiêu?","acceptedAnswer":{"@type":"Answer","text":"Trong định mức 4 khối/người/tháng: 6.700 đồng/khối; 2 khối/người tiếp theo: 12.900 đồng/khối; phần còn lại: 14.400 đồng/khối. Chưa gồm thuế GTGT 5% và phí thoát nước 30% (phí này chịu thêm thuế 8%)."}},{"@type":"Question","name":"Người thuê trọ có được tính giá nước định mức không?","acceptedAnswer":{"@type":"Answer","text":"Định mức ở TP.HCM tính theo nhân khẩu thường trú và tạm trú, mỗi người chỉ được đăng ký ở một đồng hồ nước. Người thuê nên đăng ký tạm trú tại phòng trọ và nhờ chủ trọ đăng ký định mức với công ty cấp nước."}},{"@type":"Question","name":"Chủ trọ thu tiền nước quá giá có bị phạt không?","acceptedAnswer":{"@type":"Answer","text":"Khác với tiền điện (có mức phạt 20–30 triệu đồng khi thu quá giá), bài viết này chưa tìm thấy văn bản đặt mức trần và mức phạt riêng cho tiền nước phòng trọ. Tiền nước thường do hai bên thoả thuận trong hợp đồng, nên hãy hỏi rõ trước khi ký."}}]}</script>
+<script defer src="../thong-ke-web.js?v=9c2804d7feca"></script>
+</head>
+<body>
+<main>
+<span class="nhan">KINH NGHIỆM THUÊ TRỌ · CẬP NHẬT 12/2026</span>
+<h1>Cách tính tiền nước phòng trọ</h1>
+<p>Nhiều phòng trọ thu tiền nước 20.000–30.000 đồng một khối, hoặc 100.000 đồng một người. Giá nước thật là bao nhiêu? Bài này tóm gọn giá nước sinh hoạt ở TP.HCM, kèm máy tính để bạn tự so.</p>
+
+<section class="may" aria-labelledby="mayTinh">
+<h2 id="mayTinh" style="margin-top:0">Máy tính tiền nước (giá TP.HCM)</h2>
+<label for="khoi">Số khối nước tháng này (m³)</label>
+<input id="khoi" type="number" inputmode="decimal" min="0" step="0.5" value="8">
+<label for="nguoi">Số người được tính định mức ở đồng hồ này</label>
+<input id="nguoi" type="number" inputmode="numeric" min="0" max="40" step="1" value="2">
+<label for="thu">Chủ trọ thu mỗi khối (đồng, không bắt buộc)</label>
+<input id="thu" type="number" inputmode="numeric" min="0" step="1000" placeholder="ví dụ 20000">
+<p class="kq" id="kq" role="status" aria-live="polite"></p>
+<p class="phu">Tính theo giá nước sinh hoạt hộ gia đình TP.HCM (bài báo SGGP 3/2025), <b>đã cộng</b> thuế GTGT 5% và phí thoát nước 30% (kèm thuế 8%). Đây là số tham khảo, không thay hoá đơn thật. Tỉnh khác giá khác, hãy xem hoá đơn của công ty cấp nước nơi bạn ở.</p>
+</section>
+
+<h2>Giá nước sinh hoạt TP.HCM</h2>
+<table>
+<thead><tr><th>Mức dùng mỗi tháng</th><th>Giá (đồng/khối, chưa thuế)</th></tr></thead>
+<tbody>
+<tr><td>Đến 4 khối/người</td><td>6.700</td></tr>
+<tr><td>2 khối/người tiếp theo</td><td>12.900</td></tr>
+<tr><td>Phần còn lại</td><td>14.400</td></tr>
+</tbody>
+</table>
+<p>Cộng thêm: thuế GTGT 5% trên tiền nước, và phí thoát nước, xử lý nước thải bằng 30% tiền nước (phí này chịu thuế 8%). Gộp lại, phần trong định mức rơi vào khoảng <b>9.200 đồng một khối</b>.</p>
+
+<h2>Ví dụ: phòng 2 người dùng 8 khối</h2>
+<p>2 người được 8 khối định mức, nên cả 8 khối tính giá 6.700 đồng: 8 × 6.700 = 53.600 đồng.</p>
+<p>Thuế 5%: 2.680 đồng. Phí thoát nước 30% kèm thuế: khoảng 17.370 đồng. <b>Tổng khoảng 73.600 đồng</b>, tức khoảng 9.200 đồng một khối.</p>
+<p>Nếu chủ trọ thu 20.000 đồng một khối thì là 160.000 đồng, hơn gấp đôi. Phần chênh lệch có khi là tiền chủ trọ bù cho bơm nước, bồn chứa, hao hụt; có khi chỉ là lời thêm. Nên hỏi rõ trước khi thuê.</p>
+
+<h2>Điều cần biết khi thuê trọ</h2>
+<p><b>1. Định mức tính theo người có cư trú.</b> Ở TP.HCM, định mức 4 khối/người/tháng tính theo nhân khẩu thường trú và tạm trú, mỗi người chỉ được đăng ký ở một đồng hồ nước. Phòng trọ chưa đăng ký định mức cho người thuê thì hoá đơn có thể tính giá cao hơn. Nên đăng ký tạm trú và nhờ chủ trọ đăng ký định mức.</p>
+<p><b>2. Tiền nước không có mức phạt riêng như tiền điện.</b> Với tiền điện, chủ trọ thu quá giá bị phạt 20–30 triệu đồng. Với tiền nước, bài viết này chưa tìm thấy văn bản đặt mức trần và mức phạt riêng cho phòng trọ, nên giá thường do hai bên thoả thuận.</p>
+<p><b>3. Ghi rõ vào hợp đồng:</b> thu theo khối hay theo người, giá bao nhiêu, đồng hồ riêng hay chung, ai chịu khi rò rỉ nước.</p>
+
+<div class="hop">
+<p style="margin-top:0"><b>Thử ngồi ghế chủ trọ một lần?</b> Trong game <b>Dãy Trọ Của Tôi</b>, bạn làm chủ một dãy trọ cũ: khách xin khất tiền, ống nước bể giữa đêm, mưa ngập phải tát nước… Giữ tiền hay giữ tình là do bạn chọn. Chơi ngay trên điện thoại, không cần tải, hai tháng đầu miễn phí.</p>
+<a class="choi" href="/daytro/?utm_source=seo_tien_nuoc">Chơi thử Dãy Trọ</a>
+</div>
+
+<section aria-labelledby="hoi"><h2 id="hoi">Câu hỏi thường gặp</h2>
+<details open><summary>Giá nước sinh hoạt ở TP.HCM là bao nhiêu?</summary><p>Trong định mức 4 khối/người/tháng: 6.700 đồng/khối; 2 khối/người tiếp theo: 12.900 đồng/khối; phần còn lại: 14.400 đồng/khối. Chưa gồm thuế GTGT 5% và phí thoát nước 30% (phí này chịu thêm thuế 8%).</p></details>
+<details><summary>Người thuê trọ có được tính giá nước định mức không?</summary><p>Định mức ở TP.HCM tính theo nhân khẩu thường trú và tạm trú, mỗi người chỉ được đăng ký ở một đồng hồ nước. Người thuê nên đăng ký tạm trú tại phòng trọ và nhờ chủ trọ đăng ký định mức với công ty cấp nước.</p></details>
+<details><summary>Chủ trọ thu tiền nước quá giá có bị phạt không?</summary><p>Khác với tiền điện (có mức phạt 20–30 triệu đồng khi thu quá giá), bài viết này chưa tìm thấy văn bản đặt mức trần và mức phạt riêng cho tiền nước phòng trọ. Tiền nước thường do hai bên thoả thuận trong hợp đồng, nên hãy hỏi rõ trước khi ký.</p></details>
+</section>
+
+<p class="phu">Nguồn: <a href="https://www.sggp.org.vn/don-gia-nuoc-sinh-hoat-ho-gia-dinh-tinh-theo-dinh-muc-post787873.html" rel="nofollow noopener">Báo Sài Gòn Giải Phóng 27/3/2025</a> (giá nước, định mức, thuế, phí thoát nước TP.HCM), <a href="https://luatvietnam.vn/linh-vuc-khac/muc-gia-dien-nuoc-thue-tro-883-92158-article.html" rel="nofollow noopener">LuatVietnam</a> (mức phạt tiền điện). Bài viết để tham khảo, không phải tư vấn pháp lý; khi cần chắc chắn hãy hỏi công ty cấp nước nơi bạn ở.</p>
+
+<footer><p>Xem thêm:</p><p class="lien"><a href="/daytro/cach-tinh-tien-dien-phong-tro/">Cách tính tiền điện phòng trọ</a> <a href="/daytro/may-lanh-1-dem-ton-bao-nhieu-dien/">Máy lạnh 1 đêm tốn bao nhiêu điện</a> <a href="/daytro/chia-tien-phong-o-ghep/">Chia tiền phòng ở ghép</a> <a href="/daytro/kinh-nghiem-xem-phong-tro/">Checklist xem phòng trọ</a> <a href="/daytro/gioi-thieu/">Giới thiệu Dãy Trọ Của Tôi</a></p><p>Warm Jar Games · <a href="/daytro/dieu-khoan.html">Điều khoản</a></p></footer>
+</main>
+<script>
+(()=>{
+  const $=id=>document.getElementById(id),so=n=>Math.round(n).toLocaleString('vi-VN');
+  function tinh(){
+    const m=Math.max(0,+$('khoi').value||0),n=Math.min(40,Math.max(0,Math.floor(+$('nguoi').value||0))),thu=Math.max(0,+$('thu').value||0);
+    const a=Math.min(m,4*n),b=Math.min(m-a,2*n),c=m-a-b,nuoc=a*6700+b*12900+c*14400,tong=nuoc*1.05+nuoc*0.3*1.08;
+    let s='Tiền nước theo giá TP.HCM: '+so(tong)+' đồng<small>Trung bình '+(m?so(tong/m):0)+' đồng/khối · đã gồm thuế và phí thoát nước'+(n===0?' · giả sử chưa có định mức: tính hết giá bậc cao nhất':'')+'</small>';
+    if(thu&&m)s+='<small>Chủ trọ thu: '+so(thu*m)+' đồng ('+(thu*m>=tong?'cao hơn '+so(thu*m-tong):'thấp hơn '+so(tong-thu*m))+' đồng)</small>';
+    $('kq').innerHTML=s;
+  }
+  ['khoi','nguoi','thu'].forEach(id=>$(id).addEventListener('input',tinh));tinh();
+})();
+</script>
+</body></html>
