@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cách tính tiền điện phòng trọ đúng luật 2026 (giá 5 bậc mới) — có máy tính</title>
-<meta name="description" content="Cách tính tiền điện phòng trọ theo giá 5 bậc từ 1/11/2026: định mức theo số người, chủ trọ được thu tối đa bao nhiêu, thu quá bị phạt thế nào. Có máy tính nhập số điện là ra tiền.">
+<title>Cách tính tiền điện phòng trọ 2026 (giá 5 bậc) – có máy tính</title>
+<meta name="description" content="Chủ trọ được thu tối đa bao nhiêu 1 số điện? Giá 5 bậc từ 1/11/2026, định mức theo số người, mức phạt thu quá giá. Nhập số điện là ra tiền.">
 <link rel="canonical" href="https://banhmi-collab.github.io/daytro/cach-tinh-tien-dien-phong-tro/">
-<meta property="og:title" content="Cách tính tiền điện phòng trọ đúng luật 2026 — có máy tính"><meta property="og:description" content="Nhập số điện và số người ở, biết ngay tiền điện đúng luật theo giá 5 bậc mới."><meta property="og:image" content="https://banhmi-collab.github.io/daytro/gioi-thieu/khach.webp"><meta property="og:url" content="https://banhmi-collab.github.io/daytro/cach-tinh-tien-dien-phong-tro/">
+<meta property="og:title" content="Cách tính tiền điện phòng trọ đúng luật 2026 — có máy tính"><meta property="og:description" content="Nhập số điện và số người ở, biết ngay tiền điện đúng luật theo giá 5 bậc mới."><meta property="og:image" content="https://banhmi-collab.github.io/daytro/pwa/chia-se-1200x630.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:type" content="article"><meta property="og:locale" content="vi_VN"><meta property="og:site_name" content="Dãy Trọ Của Tôi"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://banhmi-collab.github.io/daytro/cach-tinh-tien-dien-phong-tro/">
 <meta name="theme-color" content="#E4EEE6">
 <link rel="preload" href="../font/Mali-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -17,7 +17,7 @@ table{border-collapse:collapse;width:100%;background:#fff9ed;font-size:16px}th,t
 details{padding:14px 0;border-bottom:1px solid #9aaa9d}summary{font-weight:700;cursor:pointer;min-height:44px}.phu{font-size:14px}footer{margin-top:40px;padding:24px 0;border-top:2px solid #9aaa9d;font-size:14px}.lien{display:flex;flex-wrap:wrap;gap:10px 18px}
 @media(max-width:650px){main{padding:18px}h2{font-size:23px}table{font-size:14px}th,td{padding:6px}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Chủ trọ được thu tiền điện tối đa bao nhiêu?","acceptedAnswer":{"@type":"Answer","text":"Chủ trọ chỉ được thu theo giá bán lẻ điện sinh hoạt bậc thang của nhà nước, tính theo số người ở (4 người là 1 hộ). Nếu chủ trọ không kê khai số người thì toàn bộ số điện tính theo giá bậc 3: 2.894 đồng/kWh chưa thuế. Không được cộng thêm phí."}},{"@type":"Question","name":"Thu tiền điện quá giá bị phạt bao nhiêu?","acceptedAnswer":{"@type":"Answer","text":"Theo Nghị định 133/2026/NĐ-CP (hiệu lực 25/5/2026), thu tiền điện cao hơn giá quy định bị phạt 20–30 triệu đồng và phải trả lại phần thu thêm cho người thuê."}},{"@type":"Question","name":"Ở một mình thì được tính định mức thế nào?","acceptedAnswer":{"@type":"Answer","text":"4 người được tính là 1 hộ, nên 1 người được 1/4 định mức mỗi bậc. Ví dụ bậc 1 (0–100 kWh của một hộ) thì 1 người được 25 kWh giá bậc 1."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Chủ trọ được thu tiền điện tối đa bao nhiêu?","acceptedAnswer":{"@type":"Answer","text":"Chỉ theo giá bán lẻ điện sinh hoạt bậc thang, tính theo số người ở. Không kê khai số người thì tối đa giá bậc 3: 2.894 đồng/kWh chưa thuế cho toàn bộ số điện."}},{"@type":"Question","name":"Thu tiền điện quá giá bị phạt bao nhiêu?","acceptedAnswer":{"@type":"Answer","text":"20–30 triệu đồng và phải trả lại phần thu thêm cho người thuê, theo Nghị định 133/2026/NĐ-CP."}},{"@type":"Question","name":"Ở một mình thì được tính định mức thế nào?","acceptedAnswer":{"@type":"Answer","text":"1 người được 1/4 định mức mỗi bậc: 25 kWh đầu giá bậc 1, 25 kWh tiếp giá bậc 2, 50 kWh tiếp giá bậc 3…"}}]}</script>
 <script defer src="../thong-ke-web.js?v=9c2804d7feca"></script>
 </head>
 <body>
@@ -35,6 +35,7 @@ details{padding:14px 0;border-bottom:1px solid #9aaa9d}summary{font-weight:700;c
 <label for="cach">Chủ trọ có kê khai số người với điện lực không?</label>
 <select id="cach"><option value="co">Có kê khai (tính bậc thang theo số người)</option><option value="khong">Không kê khai / không rõ (tính hết giá bậc 3)</option></select>
 <p class="kq" id="kq" role="status" aria-live="polite"></p>
+<p class="phu" style="background:#f3e3c6;border-radius:10px;padding:8px 12px">Tính xong rồi? Thử ngồi ghế chủ trọ: khách xin khất tiền trọ tháng này, bạn thu đủ hay cho khất? <a href="/daytro/?utm_source=seo_tien_dien"><b>Thử làm chủ trọ ›</b></a></p>
 <p class="phu">Giá tính theo biểu giá điện sinh hoạt từ 1/11/2026, <b>chưa gồm thuế GTGT</b>. Hoá đơn thật cộng thêm thuế theo đúng hoá đơn của điện lực. Đây là số tham khảo, không thay cho hoá đơn chính thức.</p>
 </section>
 
@@ -58,7 +59,7 @@ details{padding:14px 0;border-bottom:1px solid #9aaa9d}summary{font-weight:700;c
 
 <h2>Ví dụ: phòng 2 người dùng 120 số</h2>
 <p>2 người = 1/2 hộ, nên mỗi bậc được một nửa: bậc 1 là 50 kWh, bậc 2 là 50 kWh, bậc 3 là 100 kWh.</p>
-<p>50 × 1.901 + 50 × 2.289 + 20 × 2.894 = 95.050 + 114.450 + 57.880 = <b>267.380 đồng</b> (chưa thuế), tức khoảng 2.228 đồng một số.</p>
+<p>50 × 1.901 + 50 × 2.289 + 20 × 2.894 = 95.050 + 114.450 + 57.880 = <b>267.380 đồng</b> (chưa thuế), tức khoảng 2.228 đồng một số. Phòng có máy lạnh thì số điện tăng nhanh, xem <a href="/daytro/may-lanh-1-dem-ton-bao-nhieu-dien/">máy lạnh chạy 1 đêm tốn bao nhiêu điện</a>.</p>
 <p>Nếu chủ trọ thu 4.000 đồng một số thì là 480.000 đồng, cao hơn gần gấp đôi. Ngay cả khi chủ trọ không kê khai, mức cao nhất cũng chỉ là 120 × 2.894 = 347.280 đồng.</p>
 
 <h2>Gặp chủ trọ thu quá thì làm sao?</h2>
@@ -66,7 +67,7 @@ details{padding:14px 0;border-bottom:1px solid #9aaa9d}summary{font-weight:700;c
 
 <div class="hop">
 <p style="margin-top:0"><b>Thử ngồi ghế chủ trọ một lần?</b> Trong game <b>Dãy Trọ Của Tôi</b>, bạn làm chủ một dãy trọ cũ: khách xin khất tiền, xin cho bạn ở ké, mưa ngập phải tát nước… Giữ tiền hay giữ tình là do bạn chọn. Chơi ngay trên điện thoại, không cần tải, hai tháng đầu miễn phí.</p>
-<a class="choi" href="/daytro/?utm_source=seo_tien_dien">Chơi thử Dãy Trọ</a>
+<a class="choi" href="/daytro/?utm_source=seo_tien_dien">Thử làm chủ trọ – miễn phí, không cần tải</a>
 </div>
 
 <section aria-labelledby="hoi"><h2 id="hoi">Câu hỏi thường gặp</h2>
@@ -75,7 +76,7 @@ details{padding:14px 0;border-bottom:1px solid #9aaa9d}summary{font-weight:700;c
 <details><summary>Ở một mình thì được tính định mức thế nào?</summary><p>1 người được 1/4 định mức mỗi bậc: 25 kWh đầu giá bậc 1, 25 kWh tiếp giá bậc 2, 50 kWh tiếp giá bậc 3…</p></details>
 </section>
 
-<p class="phu">Nguồn: <a href="https://baovanhoa.vn/gia-dien-giam-nguoi-thue-tro-co-duoc-giam-tien-dien.html" rel="nofollow noopener">Báo Văn Hoá 2/11/2026</a>, <a href="https://dantri.com.vn/kinh-doanh/quy-dinh-tinh-tien-dien-ma-nguoi-thue-tro-can-nam-ro-20260515112500643.htm" rel="nofollow noopener">Dân trí 15/5/2026</a> (mức phạt, định mức theo số người; giá điện trong bài này là giá cũ trước 1/11). Bài viết để tham khảo, không phải tư vấn pháp lý; khi cần chắc chắn hãy hỏi điện lực địa phương.</p>
+<p class="phu">Nguồn: <a href="https://baovanhoa.vn/gia-dien-giam-nguoi-thue-tro-co-duoc-giam-tien-dien.html" rel="nofollow noopener">Báo Văn Hoá 2/11/2026</a>, <a href="https://dantri.com.vn/kinh-doanh/quy-dinh-tinh-tien-dien-ma-nguoi-thue-tro-can-nam-ro-20260515112500643.htm" rel="nofollow noopener">Dân trí 15/5/2026</a> (mức phạt, định mức theo số người; bài Dân trí đăng trước 1/11 nên còn ghi giá điện cũ, bảng giá ở trên là giá mới). Bài viết để tham khảo, không phải tư vấn pháp lý; khi cần chắc chắn hãy hỏi điện lực địa phương.</p>
 
 <footer><p>Xem thêm:</p><p class="lien"><a href="/daytro/kinh-nghiem-xem-phong-tro/">Checklist xem phòng trọ</a> <a href="/daytro/chia-tien-phong-o-ghep/">Chia tiền phòng ở ghép</a> <a href="/daytro/tien-nuoc-phong-tro/">Cách tính tiền nước phòng trọ</a> <a href="/daytro/may-lanh-1-dem-ton-bao-nhieu-dien/">Máy lạnh 1 đêm tốn bao nhiêu điện</a> <a href="/daytro/game-lam-chu-tro/">Game làm chủ trọ</a> <a href="/daytro/game-kinh-doanh/">Game kinh doanh tiếng Việt</a> <a href="/daytro/game-khong-can-tai/">Game chơi trên web không cần tải</a> <a href="/daytro/gioi-thieu/">Giới thiệu Dãy Trọ Của Tôi</a></p><p>Warm Jar Games · <a href="/daytro/dieu-khoan.html">Điều khoản</a></p></footer>
 </main>

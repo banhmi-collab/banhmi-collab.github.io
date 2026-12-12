@@ -41,6 +41,10 @@
   if (['tiktok', 'youtube', 'facebook', 'nhom', 'zalo', 'khoe_phong', 'gioi_thieu', 'itch', 'pwa', 'ru_ban', 'the_chu_tro'].includes(nguon)) {
     cauHinh.campaign_source = nguon;
     cauHinh.campaign_medium = nguon === 'itch' ? 'referral' : nguon === 'pwa' ? 'pwa' : 'social';
+  } else if (/^seo_[a-z_]{2,30}$/.test(nguon || '')) {
+    // Nút trong bài viết tìm kiếm (cùng tên miền): ghi tên bài, medium organic.
+    cauHinh.campaign_source = nguon;
+    cauHinh.campaign_medium = 'organic';
   }
   window.gtag('js', new Date());
   // #47: cùng dấu hiệu appTrongWeb của ban-choi-thu.js; PWA ưu tiên hơn UA.
