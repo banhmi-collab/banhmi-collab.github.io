@@ -1374,7 +1374,7 @@ function chamVao(e){const ban=banKinhCham();
  if(ca&&!ca.xong){const l=timGan(e,ca.loi.filter(l=>!l.thay&&!l.anTay).map(l=>[l,l.diem()]),ban);if(l)return{loi:l.kq,diem:l.diem};}
  const k=timGan(e,Object.entries(MUC).map(([k,m])=>[k,m.diem()]),ban*1.15);return k?{muc:k.kq,diem:k.diem}:null;}
 // điều kiện "đứng đủ gần" và "đã cúi xuống"
-function duGan(p,gan){return cam.position.distanceTo(p)<=gan*(W/H<1?1.6:1);}
+function duGan(p,gan){return cam.position.distanceTo(p)<=gan*doXa();}   // nới đúng bằng mức máy quay lùi xa theo khung (điện thoại dọc 2,1×)
 function kiemTra(muc,diem){const ph=PHIEU.find(x=>x.id===muc);if(!ph)return true;
  if(!duGan(diem,ph.gan)){bao(TX('laiGan'),1);return false;}
  if(ph.cui&&cam.position.y>CUI_Y){bao(TX('cuiXuong'),1);return false;}return true;}
