@@ -1,7 +1,9 @@
 // Chỉ được ghép vào website; không nạp trong app Android.
 (() => {
   const MA_DO = 'G-8TG4SYPDPV';
-  const trang = { '/': 'links', '/daytro/': 'daytro', '/daytro/gioi-thieu/': 'daytro', '/noitu/': 'noitu', '/click/': 'click' }[location.pathname];
+  const trang = { '/': 'links', '/daytro/': 'daytro', '/daytro/gioi-thieu/': 'daytro', '/noitu/': 'noitu', '/click/': 'click' }[location.pathname]
+    // Bài tìm kiếm của Dãy Trọ (/daytro/<ten-bai>/): chỉ đếm lượt xem, tách khỏi phễu game.
+    || (/^\/daytro\/[a-z0-9-]{3,60}\/$/.test(location.pathname) ? 'daytro_bai' : undefined);
   if (!trang || window.ReactNativeWebView) return;
   const thamSo = new URLSearchParams(location.search);
   let thu = thamSo.get('test') === '1' || thamSo.get('analytics_debug') === '1';
@@ -33,7 +35,7 @@
   const cauHinh = {
     anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false,
     send_page_view: false, page_location: viTri, page_referrer: (() => { try { const o = new URL(document.referrer).origin; return o === location.origin ? '' : o + '/'; } catch { return ''; } })(), // #54: nguồn đến chỉ tên miền
-    page_title: { links: 'Warm Jar Games', daytro: 'Dãy Trọ Của Tôi', noitu: 'Nối Từ 45 Giây', click: 'Cozy Mood Clicker' }[trang],
+    page_title: { links: 'Warm Jar Games', daytro: 'Dãy Trọ Của Tôi', noitu: 'Nối Từ 45 Giây', click: 'Cozy Mood Clicker' }[trang] || String(document.title || '').slice(0, 100),
     nen_tang: 'web', game: trang, transport_type: 'beacon',
   };
   // Chỉ giữ nguồn đã quy ước; không gửi query/hash hay chữ người chơi nhập.
@@ -41,6 +43,14 @@
   if (['tiktok', 'youtube', 'facebook', 'nhom', 'zalo', 'khoe_phong', 'gioi_thieu', 'itch', 'pwa', 'ru_ban', 'the_chu_tro'].includes(nguon)) {
     cauHinh.campaign_source = nguon;
     cauHinh.campaign_medium = nguon === 'itch' ? 'referral' : nguon === 'pwa' ? 'pwa' : 'social';
+  } else if (/^(fb|page|threads|voz|tinhte|bao|kenh|discord|indiegamesvn|xomtro|choi_thu)(_[a-z0-9]{1,30}){0,3}$/.test(nguon || '')) {
+    // Link chiến dịch có tên riêng từng kênh (fb_chutro1, threads, bao_sforum, page_2312…).
+    // Chỉ nhận đúng các tiền tố đã quy ước; medium chỉ lấy từ danh sách cố định.
+    cauHinh.campaign_source = nguon;
+    const loai = thamSo.get('utm_medium');
+    cauHinh.campaign_medium = ['social', 'forum', 'email', 'truc_tiep'].includes(loai) ? loai : 'social';
+    const chienDich = thamSo.get('utm_campaign');
+    if (/^[a-z0-9_]{3,30}$/.test(chienDich || '')) cauHinh.campaign_name = chienDich;
   } else if (/^seo_[a-z_]{2,30}$/.test(nguon || '')) {
     // Nút trong bài viết tìm kiếm (cùng tên miền): ghi tên bài, medium organic.
     cauHinh.campaign_source = nguon;
